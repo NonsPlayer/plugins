@@ -2,6 +2,7 @@ import semver from 'semver'
 import { assertSafeRelativePath } from './paths.mjs'
 
 const ID_PATTERN = /^[a-z][a-z0-9-]{0,63}$/
+const PUBLIC_LINK_PATTERN = /^https?:\/\/\S+$/
 
 export function isPlainObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -9,6 +10,38 @@ export function isPlainObject(value) {
 
 function stringList(value) {
   return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : []
+}
+
+function validateAttribution(manifest, errors) {
+  const authors = manifest.authors
+  if (!Array.isArray(authors) || authors.length === 0 || authors.length > 8) {
+    errors.push('manifest.authors must contain 1 to 8 authors')
+  } else {
+    for (const author of authors) {
+      if (
+        !isPlainObject(author) ||
+        typeof author.name !== 'string' ||
+        author.name.trim().length === 0 ||
+        author.name.length > 128
+      ) {
+        errors.push('manifest.authors[].name must be a non-empty string of at most 128 characters')
+      }
+      const link = isPlainObject(author) ? author.link : undefined
+      if (
+        link !== undefined &&
+        (typeof link !== 'string' || link.length > 2048 || !PUBLIC_LINK_PATTERN.test(link))
+      ) {
+        errors.push('manifest.authors[].link must be a public HTTP(S) URL')
+      }
+    }
+  }
+  if (
+    typeof manifest.repository !== 'string' ||
+    manifest.repository.length > 2048 ||
+    !PUBLIC_LINK_PATTERN.test(manifest.repository)
+  ) {
+    errors.push('manifest.repository must be a public HTTP(S) URL')
+  }
 }
 
 export function validateManifest(manifest, expectedId) {
@@ -30,6 +63,7 @@ export function validateManifest(manifest, expectedId) {
   if (typeof manifest.version !== 'string' || semver.valid(manifest.version) === null) {
     errors.push('manifest.version must be a valid SemVer')
   }
+  validateAttribution(manifest, errors)
 
   if (manifest.description !== undefined) {
     if (typeof manifest.description !== 'string' || manifest.description.length === 0 || manifest.description.length > 1024) {
@@ -75,7 +109,7 @@ export function validateManifest(manifest, expectedId) {
     }
   }
 
-  for (const key of ['httpHosts', 'fileRoots']) {
+  for (const key of ['fileRoots']) {
     if (manifest[key] === undefined) continue
     if (!Array.isArray(manifest[key]) || !manifest[key].every((value) => typeof value === 'string')) {
       errors.push(`manifest.${key} must be an array of strings`)
@@ -92,7 +126,6 @@ export function manifestSummary(manifest) {
     version: manifest.version,
     description: manifest.description ?? null,
     permissions: manifest.permissions,
-    httpHosts: manifest.httpHosts ?? null,
     fileRoots: manifest.fileRoots ?? null,
     engines: manifest.engines,
     backend: manifest.backend ?? null,
@@ -118,6 +151,7 @@ export function validateAdapterManifest(manifest, expectedId) {
   if (typeof manifest.version !== 'string' || semver.valid(manifest.version) === null) {
     errors.push('manifest.version must be a valid SemVer')
   }
+  validateAttribution(manifest, errors)
 
   const hasDescriptor = isPlainObject(manifest.descriptor)
   const hasProvider = isPlainObject(manifest.resourceProvider)
@@ -149,7 +183,7 @@ export function validateAdapterManifest(manifest, expectedId) {
   if (!Number.isInteger(value.contractVersion) || value.contractVersion < 1) {
     errors.push('adapter contractVersion must be a positive integer')
   }
-  for (const key of ['platforms', 'searchPlatforms', 'coverHosts']) {
+  for (const key of ['platforms', 'searchPlatforms']) {
     if (value[key] === undefined) continue
     if (!Array.isArray(value[key]) || !value[key].every((item) => typeof item === 'string')) {
       errors.push(`adapter ${key} must be an array of strings`)
@@ -174,10 +208,7 @@ export function adapterSummary(manifest) {
     contractVersion: value.contractVersion,
     platforms: stringList(value.platforms),
     searchPlatforms: stringList(value.searchPlatforms),
-    coverHosts: stringList(value.coverHosts),
     permissions: {
-      httpHosts: stringList(permissions.httpHosts),
-      websocketHosts: stringList(permissions.websocketHosts),
       system: permissions.system === true,
       state: permissions.state === true,
       credentials: permissions.credentials === true,
@@ -191,6 +222,7 @@ export function validateSourceManifest(manifest, expectedId) {
   if (typeof manifest.version !== 'string' || semver.valid(manifest.version) === null) {
     errors.push('manifest.version must be a valid SemVer')
   }
+  validateAttribution(manifest, errors)
   if (!isPlainObject(manifest.source)) return [...errors, 'manifest.source is required']
   if (typeof manifest.source.id !== 'string' || !ID_PATTERN.test(manifest.source.id)) {
     errors.push('source.id must match ^[a-z][a-z0-9-]{0,63}$')

@@ -33,60 +33,65 @@
 
 ## 禁用以及删除
 
-若您的插件或适配器不再更新, 您可以在 PR 中将 `deprecated` 字段设置为 `true`，或直接删除注册文件. 
+若您的插件或适配器不再更新, 您可以在 PR 中将 `deprecated` 字段设置为 `true`（弃用），或将 `blocked` 字段设置为 `true`（封禁），或直接删除注册文件。字段与操作说明见 [CONTRIBUTING.md](CONTRIBUTING.md#修改元数据弃用与下架)。
+
+删除注册文件后，注册目录中的介绍文件可以保留。合并到 `main` 后，更新任务会把该条目从索引中移除。
 
 
-# manifest.json示例
+# 注册文件示例
 
 ## 插件
+
+`plugins/example-plugin/plugin_info.json`：
 
 ```json
 {
   "id": "example-plugin",
-  "name": "Example Plugin",
-  "version": "1.0.0",
-  "description": "An example plugin",
-  "permissions": ["ui", "storage"],
-  "engines": {
-    "app": "^1.0.0",
-    "pluginApi": "^2.1.0",
-    "uiApi": "^2.1.0"
-  },
-  "frontend": "ui.mjs"
-}
-```
-
-`backend` 可选，指向 `.wasm` 文件；`backend` 与 `frontend` 至少声明一个。
-
-完整字段见 [plugin_manifest.schema.json](schemas/plugin_manifest.schema.json "plugin_manifest.schema.json").
-
-
-## 适配器
-
-可安装适配器必须声明 `descriptor` 或 `resourceProvider` 之一，并提供 `permissions`。包内需要 `adapter.component.wasm`，位于根目录或 `dist/`。
-
-```json
-{
-  "version": "1.0.0",
-  "descriptor": {
-    "source": "example-platform",
-    "displayName": "Example Adapter",
-    "description": "示例适配器",
-    "contractVersion": 1,
-    "capabilities": ["search", "browse"],
-    "platforms": ["example-platform"],
-    "coverHosts": ["cdn.example.org"]
-  },
-  "permissions": {
-    "httpHosts": ["api.example.org"],
-    "websocketHosts": [],
-    "system": false,
-    "state": true,
-    "credentials": true
+  "repository": "https://github.com/owner/example-plugin",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Owner",
+      "link": "https://github.com/owner"
+    }
+  ],
+  "license": "GPL-3.0-only",
+  "labels": ["tool"],
+  "preview": "https://raw.githubusercontent.com/owner/example-plugin/main/preview.png",
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
   }
 }
 ```
 
-使用 `resourceProvider` 时，描述对象包含 `id`、`displayName`、`contractVersion`、`platforms`，可选 `description`、`searchPlatforms`、`coverHosts`；此类适配器不能申请 `state`、`credentials` 或非空 `websocketHosts`。
+完整字段见 [plugin_info.schema.json](schemas/plugin_info.schema.json "plugin_info.schema.json").
 
-完整字段见 [adapter_manifest.schema.json](schemas/adapter_manifest.schema.json "adapter_manifest.schema.json").
+
+## 适配器
+
+`adapters/example-adapter/adapter_info.json`：
+
+```json
+{
+  "id": "example-adapter",
+  "repository": "https://github.com/owner/example-adapter",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Owner",
+      "link": "https://github.com/owner"
+    }
+  ],
+  "license": "GPL-3.0-only",
+  "labels": ["music"],
+  "preview": "https://raw.githubusercontent.com/owner/example-adapter/main/preview.png",
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  },
+  "distribution": "component"
+}
+```
+
+完整字段见 [adapter_info.schema.json](schemas/adapter_info.schema.json "adapter_info.schema.json").
+
+包内 manifest 字段见 [plugin_manifest.schema.json](schemas/plugin_manifest.schema.json "plugin_manifest.schema.json") 和 [adapter_manifest.schema.json](schemas/adapter_manifest.schema.json "adapter_manifest.schema.json").

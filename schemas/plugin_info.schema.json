@@ -89,11 +89,13 @@
     },
     "deprecated": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "Maintainer-set flag marking the entry as deprecated; the entry stays listed."
     },
     "blocked": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "Maintainer-set flag blocking the entry; the entry stays listed."
     }
   }
 }

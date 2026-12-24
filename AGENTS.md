@@ -39,6 +39,11 @@
 - 插件注册放在 `plugins/<id>/plugin_info.json`，适配器注册放在 `adapters/<id>/adapter_info.json`；源码和构建产物留在各作者仓库。
 - 目录数据由定时任务从作者仓库的最新 Release 生成；不要在 `meta/` 或 `catalogue/` 手工修改。
 
+## 目录条目变更
+
+- 插件或适配器的上架、下架与删除（新增或删除 `plugins/<id>/plugin_info.json`、`adapters/<id>/adapter_info.json`）必须通过 PR 提交，仓库所有者本人也不例外。
+- 例外：违规的插件或适配器需要直接删除，可不经 PR 直接提交。
+
 ## 提交约定
 
 - 讨论阶段产出的调研、方案、设计稿、ADR 及相关规范补充保留在工作区供审阅；只有用户明确要求提交这些内容时才创建 commit。认可设计方向或要求写文档不等于授权提交。

@@ -160,8 +160,6 @@ export function renderAdapterPage(entry) {
   lines.push('## 权限', '')
   const permissions = meta.permissions
   const permissionLines = []
-  for (const host of permissions.httpHosts) permissionLines.push(`- HTTP：\`${host}\``)
-  for (const host of permissions.websocketHosts) permissionLines.push(`- WebSocket：\`${host}\``)
   if (permissions.system) permissionLines.push('- 系统时间与随机数')
   if (permissions.state) permissionLines.push('- 状态存储')
   if (permissions.credentials) permissionLines.push('- 账号凭据')

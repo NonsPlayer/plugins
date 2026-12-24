@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { parseGitHubRepository } from './github.mjs'
 import { resolveInside } from './paths.mjs'
 import { publicRegistration } from './registration.mjs'
-import { resolveLatestRelease } from './release.mjs'
+import { resolveLatestRelease, validateRegistrationManifest } from './release.mjs'
 import { formatAjvErrors } from './schema.mjs'
 
 export async function checkRegistrations({
@@ -57,6 +57,7 @@ export async function checkRegistrations({
             distribution: registration.distribution,
             maxReleases,
           })
+          validateRegistrationManifest(registration, resolved.manifest)
           logger.log(`[ok] ${registration.id}: ${resolved.version} ${resolved.release.tag_name}`)
           continue
         }

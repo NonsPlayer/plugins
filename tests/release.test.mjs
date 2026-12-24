@@ -2,12 +2,20 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
 import { strToU8, zipSync } from 'fflate'
-import { MAX_ASSET_BYTES, parseTagVersion, pickAsset, resolveLatestRelease } from '../scripts/lib/release.mjs'
+import {
+  MAX_ASSET_BYTES,
+  parseTagVersion,
+  pickAsset,
+  resolveLatestRelease,
+  validateRegistrationManifest,
+} from '../scripts/lib/release.mjs'
 
 const manifest = {
   id: 'demo-plugin',
   name: 'Demo',
   version: '1.2.3',
+  authors: [{ name: 'Owner', link: 'https://github.com/owner' }],
+  repository: 'https://github.com/owner/repo',
   permissions: ['ui'],
   engines: { app: '^1.0.0', pluginApi: '^2.1.0', uiApi: '^2.1.0' },
   frontend: 'ui.mjs',
@@ -48,6 +56,22 @@ test('parses supported tag formats', () => {
   assert.equal(parseTagVersion('demo-plugin-1.2.3', 'demo-plugin'), '1.2.3')
   assert.equal(parseTagVersion('1.2.3', 'demo-plugin'), '1.2.3')
   assert.equal(parseTagVersion('release-1.2.3', 'demo-plugin'), null)
+})
+
+test('requires release manifest attribution to match registration', () => {
+  const registration = {
+    repository: 'https://github.com/owner/repo',
+    authors: [{ name: 'Owner' }],
+  }
+  assert.doesNotThrow(() => validateRegistrationManifest(registration, manifest))
+  assert.throws(
+    () => validateRegistrationManifest(registration, { ...manifest, repository: 'https://github.com/owner/other' }),
+    /repository/,
+  )
+  assert.throws(
+    () => validateRegistrationManifest(registration, { ...manifest, authors: [{ name: 'Other' }] }),
+    /authors/,
+  )
 })
 
 test('prefers an asset named after the plugin', () => {
@@ -160,13 +184,15 @@ test('throws when no valid release exists', async () => {
 test('resolves an adapter release from its manifest version and descriptor', async () => {
   const adapterManifest = {
     version: '1.0.0',
+    authors: [{ name: 'Owner' }],
+    repository: 'https://github.com/owner/adapter',
     resourceProvider: {
       id: 'demo-adapter',
       displayName: 'Demo Adapter',
       contractVersion: 1,
       platforms: ['netease'],
     },
-    permissions: { httpHosts: ['example.org'], websocketHosts: [] },
+    permissions: { system: false, state: false, credentials: false },
   }
   const bytes = zipSync({ 'manifest.json': strToU8(JSON.stringify(adapterManifest)) })
   const asset = {
@@ -200,13 +226,15 @@ test('resolves an adapter release from its manifest version and descriptor', asy
 test('rejects an adapter whose tag and manifest version differ', async () => {
   const adapterManifest = {
     version: '1.0.0',
+    authors: [{ name: 'Owner' }],
+    repository: 'https://github.com/owner/adapter',
     resourceProvider: {
       id: 'demo-adapter',
       displayName: 'Demo Adapter',
       contractVersion: 1,
       platforms: ['netease'],
     },
-    permissions: { httpHosts: [] },
+    permissions: { system: false, state: false, credentials: false },
   }
   const bytes = zipSync({ 'manifest.json': strToU8(JSON.stringify(adapterManifest)) })
   const asset = {

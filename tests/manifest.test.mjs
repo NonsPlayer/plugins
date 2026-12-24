@@ -1,17 +1,22 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import Ajv2020 from 'ajv/dist/2020.js'
 import {
   adapterSummary,
   manifestSummary,
   validateAdapterManifest,
   validateManifest,
 } from '../scripts/lib/manifest.mjs'
+import { readJson } from '../scripts/lib/json.mjs'
+import { loadRegistrationValidator } from '../scripts/lib/schema.mjs'
 
 const manifest = {
   id: 'demo-plugin',
   name: 'Demo',
   version: '1.2.3',
   description: 'A demo plugin',
+  authors: [{ name: 'Owner', link: 'https://github.com/owner' }],
+  repository: 'https://github.com/owner/demo-plugin',
   permissions: ['ui', 'storage'],
   engines: { app: '^1.0.0', pluginApi: '^2.1.0', uiApi: '^2.1.0' },
   frontend: 'ui.mjs',
@@ -39,6 +44,15 @@ test('requires an entry point', () => {
   assert.match(validateManifest(rest).join('; '), /backend or frontend/)
 })
 
+test('requires plugin authors and a public repository', () => {
+  const { authors: _authors, ...noAuthors } = manifest
+  assert.match(validateManifest(noAuthors).join('; '), /authors/)
+  const { repository: _repository, ...noRepository } = manifest
+  assert.match(validateManifest(noRepository).join('; '), /repository/)
+  assert.match(validateManifest({ ...manifest, authors: [] }).join('; '), /authors/)
+  assert.match(validateManifest({ ...manifest, repository: 'file:///repo' }).join('; '), /repository/)
+})
+
 test('rejects a backend that is not WASM', () => {
   assert.match(validateManifest({ ...manifest, frontend: undefined, backend: 'backend.js' }).join('; '), /\.wasm/)
 })
@@ -52,6 +66,8 @@ test('summarizes the manifest', () => {
 
 const adapterManifest = {
   version: '1.0.0',
+  authors: [{ name: 'Owner', link: 'https://github.com/owner' }],
+  repository: 'https://github.com/owner/demo-adapter',
   resourceProvider: {
     id: 'demo-adapter',
     displayName: 'Demo Adapter',
@@ -59,11 +75,8 @@ const adapterManifest = {
     contractVersion: 1,
     platforms: ['netease'],
     searchPlatforms: [],
-    coverHosts: ['cdn.example.org'],
   },
   permissions: {
-    httpHosts: ['example.org'],
-    websocketHosts: [],
     system: true,
     state: false,
     credentials: false,
@@ -75,13 +88,15 @@ test('accepts a valid adapter manifest', () => {
   const summary = adapterSummary(adapterManifest)
   assert.equal(summary.id, 'demo-adapter')
   assert.deepEqual(summary.platforms, ['netease'])
-  assert.deepEqual(summary.permissions.httpHosts, ['example.org'])
-  assert.equal(summary.permissions.system, true)
+  assert.deepEqual(summary.permissions, { system: true, state: false, credentials: false })
+  assert.equal(Object.hasOwn(summary, 'coverHosts'), false)
 })
 
 test('accepts a platform descriptor adapter', () => {
   const platform = {
     version: '2.0.0',
+    authors: [{ name: 'Owner' }],
+    repository: 'https://github.com/owner/demo-platform',
     descriptor: {
       source: 'demo-platform',
       displayName: 'Demo Platform',
@@ -89,10 +104,40 @@ test('accepts a platform descriptor adapter', () => {
       platforms: ['demo'],
       capabilities: ['search'],
     },
-    permissions: { httpHosts: [], websocketHosts: [], system: false, state: true, credentials: true },
+    permissions: { system: false, state: true, credentials: true },
   }
   assert.deepEqual(validateAdapterManifest(platform, 'demo-platform'), [])
   assert.equal(adapterSummary(platform).id, 'demo-platform')
+})
+
+test('accepts legacy adapter host declarations without summarizing them', async () => {
+  const legacy = {
+    ...adapterManifest,
+    resourceProvider: { ...adapterManifest.resourceProvider, coverHosts: ['cdn.example.org'] },
+    permissions: {
+      ...adapterManifest.permissions,
+      httpHosts: ['api.example.org'],
+      websocketHosts: ['socket.example.org'],
+    },
+  }
+  assert.deepEqual(validateAdapterManifest(legacy, 'demo-adapter'), [])
+  const summary = adapterSummary(legacy)
+  assert.equal(Object.hasOwn(summary, 'coverHosts'), false)
+  assert.deepEqual(summary.permissions, { system: true, state: false, credentials: false })
+  const validator = await loadRegistrationValidator(
+    new URL('../schemas/adapter_manifest.schema.json', import.meta.url),
+  )
+  assert.equal(validator(legacy), true)
+})
+
+test('plugin manifest schema rejects network permission and host declarations', async () => {
+  const schema = await readJson(
+    new URL('../schemas/plugin_manifest.schema.json', import.meta.url),
+  )
+  const validator = new Ajv2020({ allErrors: true, strict: false }).compile(schema)
+  assert.equal(validator(manifest), true)
+  assert.equal(validator({ ...manifest, permissions: ['ui', 'http:request'] }), false)
+  assert.equal(validator({ ...manifest, httpHosts: ['example.org'] }), false)
 })
 
 test('requires an adapter version and a single descriptor', () => {
@@ -104,4 +149,24 @@ test('requires an adapter version and a single descriptor', () => {
   }
   assert.match(validateAdapterManifest(both).join('; '), /exactly one/)
   assert.match(validateAdapterManifest(adapterManifest, 'other').join('; '), /does not match/)
+})
+
+test('requires adapter authors and a public repository', () => {
+  const { authors: _authors, ...noAuthors } = adapterManifest
+  assert.match(validateAdapterManifest(noAuthors).join('; '), /authors/)
+  const { repository: _repository, ...noRepository } = adapterManifest
+  assert.match(validateAdapterManifest(noRepository).join('; '), /repository/)
+  assert.match(validateAdapterManifest({ ...adapterManifest, authors: [] }).join('; '), /authors/)
+  assert.match(validateAdapterManifest({ ...adapterManifest, repository: 'file:///repo' }).join('; '), /repository/)
+})
+
+test('adapter manifest schema requires authors and repository', async () => {
+  const validator = await loadRegistrationValidator(
+    new URL('../schemas/adapter_manifest.schema.json', import.meta.url),
+  )
+  assert.equal(validator(adapterManifest), true)
+  const { authors: _authors, ...noAuthors } = adapterManifest
+  assert.equal(validator(noAuthors), false)
+  const { repository: _repository, ...noRepository } = adapterManifest
+  assert.equal(validator(noRepository), false)
 })

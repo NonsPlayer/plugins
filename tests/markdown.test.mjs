@@ -53,12 +53,9 @@ const adapterEntry = {
     contractVersion: 1,
     platforms: ['netease'],
     searchPlatforms: [],
-    coverHosts: [],
     permissions: {
-      httpHosts: ['example.org'],
-      websocketHosts: [],
       system: false,
-      state: false,
+      state: true,
       credentials: false,
     },
   },
@@ -86,7 +83,8 @@ test('renders an adapter page', () => {
   const markdown = renderAdapterPage(adapterEntry)
   assert.match(markdown, /# Demo Adapter/)
   assert.match(markdown, /`netease`/)
-  assert.match(markdown, /HTTP：`example\.org`/)
+  assert.match(markdown, /状态存储/)
+  assert.doesNotMatch(markdown, /HTTP：/)
   assert.match(markdown, /契约版本：`1`/)
   assert.match(markdown, /demo-adapter-1\.0\.0\.zip/)
 })
