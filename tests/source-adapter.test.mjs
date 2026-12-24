@@ -22,6 +22,8 @@ const registration = {
 }
 const manifest = {
   version: '1.0.0',
+  authors: [{ name: 'Owner' }],
+  repository: 'https://github.com/owner/native-adapter',
   source: { id: 'native-adapter', name: 'Native Adapter', description: 'Native Rust library' },
 }
 

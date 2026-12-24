@@ -37,7 +37,6 @@ function resolved(version = '1.2.3') {
       version,
       description: 'A demo plugin',
       permissions: ['ui'],
-      httpHosts: null,
       fileRoots: null,
       engines: { app: '^1.0.0', pluginApi: '^2.1.0', uiApi: '^2.1.0' },
       backend: null,
@@ -73,10 +72,7 @@ function adapterResolved() {
       contractVersion: 1,
       platforms: ['netease'],
       searchPlatforms: [],
-      coverHosts: [],
       permissions: {
-        httpHosts: ['example.org'],
-        websocketHosts: [],
         system: false,
         state: false,
         credentials: false,
@@ -107,10 +103,12 @@ test('builds an aggregate index for plugins and adapters', () => {
   assert.equal(index.plugins[0].permissions[0], 'ui')
   assert.equal(index.plugins[0].unavailable, false)
   assert.equal(index.plugins[0].total_download_count, 42)
+  assert.equal(Object.hasOwn(index.plugins[0], 'httpHosts'), false)
   assert.equal(index.adapters.length, 1)
   assert.deepEqual(index.adapters[0].platforms, ['netease'])
   assert.equal(index.adapters[0].contractVersion, 1)
-  assert.equal(index.adapters[0].permissions.httpHosts[0], 'example.org')
+  assert.deepEqual(index.adapters[0].permissions, { system: false, state: false, credentials: false })
+  assert.equal(Object.hasOwn(index.adapters[0], 'coverHosts'), false)
   assert.equal(index.adapters[0].total_download_count, 42)
 })
 

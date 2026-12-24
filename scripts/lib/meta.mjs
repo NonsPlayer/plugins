@@ -103,7 +103,6 @@ function indexEntry(entry) {
       contractVersion: entry.meta.contractVersion,
       platforms: entry.meta.platforms ?? [],
       searchPlatforms: entry.meta.searchPlatforms ?? [],
-      coverHosts: entry.meta.coverHosts ?? [],
       permissions: entry.meta.permissions ?? {},
     }
   }
@@ -111,7 +110,6 @@ function indexEntry(entry) {
     ...base,
     engines: entry.meta.engines,
     permissions: entry.meta.permissions,
-    httpHosts: entry.meta.httpHosts ?? [],
     fileRoots: entry.meta.fileRoots ?? [],
   }
 }

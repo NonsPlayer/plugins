@@ -44,6 +44,8 @@ const adapterRegistration = {
 
 const adapterManifest = {
   version: '1.0.0',
+  authors: [{ name: 'Owner', link: 'https://github.com/owner' }],
+  repository: 'https://github.com/owner/adapter',
   resourceProvider: {
     id: 'demo-adapter',
     displayName: 'Demo Adapter',
@@ -51,11 +53,8 @@ const adapterManifest = {
     contractVersion: 1,
     platforms: ['netease'],
     searchPlatforms: [],
-    coverHosts: [],
   },
   permissions: {
-    httpHosts: ['example.org'],
-    websocketHosts: [],
     system: false,
     state: false,
     credentials: false,
@@ -157,7 +156,6 @@ function fakeResolved(version = '1.2.3') {
       version,
       description: 'A demo plugin',
       permissions: ['ui'],
-      httpHosts: null,
       fileRoots: null,
       engines: { app: '^1.0.0', pluginApi: '^2.1.0', uiApi: '^2.1.0' },
       backend: null,

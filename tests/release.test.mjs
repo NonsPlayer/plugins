@@ -160,13 +160,15 @@ test('throws when no valid release exists', async () => {
 test('resolves an adapter release from its manifest version and descriptor', async () => {
   const adapterManifest = {
     version: '1.0.0',
+    authors: [{ name: 'Owner' }],
+    repository: 'https://github.com/owner/adapter',
     resourceProvider: {
       id: 'demo-adapter',
       displayName: 'Demo Adapter',
       contractVersion: 1,
       platforms: ['netease'],
     },
-    permissions: { httpHosts: ['example.org'], websocketHosts: [] },
+    permissions: { system: false, state: false, credentials: false },
   }
   const bytes = zipSync({ 'manifest.json': strToU8(JSON.stringify(adapterManifest)) })
   const asset = {
@@ -200,13 +202,15 @@ test('resolves an adapter release from its manifest version and descriptor', asy
 test('rejects an adapter whose tag and manifest version differ', async () => {
   const adapterManifest = {
     version: '1.0.0',
+    authors: [{ name: 'Owner' }],
+    repository: 'https://github.com/owner/adapter',
     resourceProvider: {
       id: 'demo-adapter',
       displayName: 'Demo Adapter',
       contractVersion: 1,
       platforms: ['netease'],
     },
-    permissions: { httpHosts: [] },
+    permissions: { system: false, state: false, credentials: false },
   }
   const bytes = zipSync({ 'manifest.json': strToU8(JSON.stringify(adapterManifest)) })
   const asset = {

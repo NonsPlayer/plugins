@@ -78,6 +78,7 @@
 - `id` 与注册 ID 一致。
 - `version` 是合法 SemVer。
 - `permissions` 是字符串数组。
+- HTTP 与 WebSocket 默认可用，不声明网络权限或目标主机字段。
 - `engines` 包含 `app`、`pluginApi`、`uiApi`，值为合法 SemVer 范围。
 - 至少声明 `backend` 或 `frontend`：
   - `backend` 必须以 `.wasm` 结尾，不超过 16 MiB。
@@ -87,9 +88,12 @@
 ## 适配器 Manifest 要求
 
 - `version` 是合法 SemVer，且与 tag 一致。
+- `authors` 必填：1 到 8 位作者，每项为 `{ "name": "...", "link": "https://..." }`，`name` 非空，`link` 可选且必须是公开的 HTTP(S) 链接。
+- `repository` 必填：公开的 HTTP(S) 代码仓库地址。
 - 只声明 `descriptor`（完整平台适配器）或 `resourceProvider`（独立音源）之一。
 - `descriptor.source` 或 `resourceProvider.id` 与注册 ID 一致。
-- `displayName` 非空；`contractVersion` 为正整数；`permissions` 为对象。
+- `displayName` 非空；`contractVersion` 为正整数；`permissions` 为对象，必填 `system`、`state`、`credentials` 布尔能力。
+- HTTP 与 WebSocket 默认可用，无需声明网络权限或目标主机；旧包的 `httpHosts`、`websocketHosts`、`coverHosts` 仅作为可选展示声明兼容读取。
 - 资产内包含适配器 WASM Component（`adapter.component.wasm`）。
 - 适配器当前仍需由宿主随包或后续安装能力加载；目录只发布元数据与产物链接。
 
@@ -100,6 +104,10 @@
 ```json
 {
   "version": "1.0.0",
+  "authors": [
+    { "name": "Owner", "link": "https://github.com/owner" }
+  ],
+  "repository": "https://github.com/owner/example-native",
   "source": {
     "id": "example-native",
     "name": "原生适配器",
@@ -108,7 +116,7 @@
 }
 ```
 
-源码 manifest 不声明 `descriptor` 或 `resourceProvider`。索引标记 `distribution: "source"`、`installable: false`、`artifact: null`，源码链接和哈希位于 `sourceArtifact`。此类条目需要重新构建宿主，安装器必须排除。
+源码 manifest 不声明 `descriptor` 或 `resourceProvider`，`authors` 与 `repository` 同样必填。索引标记 `distribution: "source"`、`installable: false`、`artifact: null`，源码链接和哈希位于 `sourceArtifact`。此类条目需要重新构建宿主，安装器必须排除。
 
 ## 审核
 
