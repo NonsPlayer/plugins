@@ -2,7 +2,13 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
 import { strToU8, zipSync } from 'fflate'
-import { MAX_ASSET_BYTES, parseTagVersion, pickAsset, resolveLatestRelease } from '../scripts/lib/release.mjs'
+import {
+  MAX_ASSET_BYTES,
+  parseTagVersion,
+  pickAsset,
+  resolveLatestRelease,
+  validateRegistrationManifest,
+} from '../scripts/lib/release.mjs'
 
 const manifest = {
   id: 'demo-plugin',
@@ -50,6 +56,22 @@ test('parses supported tag formats', () => {
   assert.equal(parseTagVersion('demo-plugin-1.2.3', 'demo-plugin'), '1.2.3')
   assert.equal(parseTagVersion('1.2.3', 'demo-plugin'), '1.2.3')
   assert.equal(parseTagVersion('release-1.2.3', 'demo-plugin'), null)
+})
+
+test('requires release manifest attribution to match registration', () => {
+  const registration = {
+    repository: 'https://github.com/owner/repo',
+    authors: [{ name: 'Owner' }],
+  }
+  assert.doesNotThrow(() => validateRegistrationManifest(registration, manifest))
+  assert.throws(
+    () => validateRegistrationManifest(registration, { ...manifest, repository: 'https://github.com/owner/other' }),
+    /repository/,
+  )
+  assert.throws(
+    () => validateRegistrationManifest(registration, { ...manifest, authors: [{ name: 'Other' }] }),
+    /authors/,
+  )
 })
 
 test('prefers an asset named after the plugin', () => {

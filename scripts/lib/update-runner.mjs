@@ -7,7 +7,7 @@ import { readJson, removeDir, writeJson, writeText } from './json.mjs'
 import { renderAdapterPage, renderCatalogueReadme, renderPluginPage } from './markdown.mjs'
 import { buildAuthors, buildEntry, buildIndex } from './meta.mjs'
 import { resolveInside } from './paths.mjs'
-import { resolveLatestRelease } from './release.mjs'
+import { resolveLatestRelease, validateRegistrationManifest } from './release.mjs'
 
 async function collectPrevious(metaDir) {
   const previousIds = new Set()
@@ -115,6 +115,7 @@ async function updateKind({
         distribution: registration.distribution,
         maxReleases,
       })
+      validateRegistrationManifest(registration, resolved.manifest)
       let artifactUrl = null
       if (cdn) {
         const name = await writeDist({

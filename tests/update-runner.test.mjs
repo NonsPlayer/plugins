@@ -34,7 +34,12 @@ const removedRegistration = {
   repository: 'https://github.com/owner/removed',
 }
 
-const removedManifest = { ...manifest, id: 'removed-plugin', name: 'Removed' }
+const removedManifest = {
+  ...manifest,
+  id: 'removed-plugin',
+  name: 'Removed',
+  repository: 'https://github.com/owner/removed',
+}
 
 const adapterRegistration = {
   id: 'demo-adapter',

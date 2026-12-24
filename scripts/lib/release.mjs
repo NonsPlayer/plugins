@@ -8,6 +8,7 @@ import {
   validateManifest,
   validateSourceManifest,
 } from './manifest.mjs'
+import { parseGitHubRepository } from './github.mjs'
 import { readManifestFromZip } from './zip.mjs'
 
 export const MAX_ASSET_BYTES = 64 * 1024 * 1024
@@ -27,6 +28,33 @@ export function parseTagVersion(tag, pluginId) {
     value = value.slice(1)
   }
   return semver.valid(value) === null ? null : value
+}
+
+function sameRepository(left, right) {
+  try {
+    const a = parseGitHubRepository(left)
+    const b = parseGitHubRepository(right)
+    return a.owner.toLowerCase() === b.owner.toLowerCase() && a.repo.toLowerCase() === b.repo.toLowerCase()
+  } catch {
+    return false
+  }
+}
+
+function authorNames(authors) {
+  return (authors ?? [])
+    .map((author) => (typeof author?.name === 'string' ? author.name.trim() : ''))
+    .sort()
+}
+
+export function validateRegistrationManifest(registration, manifest) {
+  if (!sameRepository(registration.repository, manifest.repository)) {
+    throw new Error('manifest.repository does not match registration repository')
+  }
+  const registered = authorNames(registration.authors)
+  const declared = authorNames(manifest.authors)
+  if (registered.length !== declared.length || registered.some((name, index) => name !== declared[index])) {
+    throw new Error('manifest.authors do not match registration authors')
+  }
 }
 
 export function pickAsset(release, pluginId) {
