@@ -1,0 +1,11 @@
+{
+  "id": "jellyfin-emby",
+  "repository": "https://github.com/Miaoyww/nons-adapter-jellyfin-emby",
+  "branch": "main",
+  "authors": [{ "name": "Miaoyww", "link": "https://github.com/Miaoyww" }],
+  "license": "MIT",
+  "labels": ["jellyfin", "emby", "nas", "music"],
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  }
+}
