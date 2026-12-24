@@ -8,6 +8,8 @@ const manifest = {
   id: 'demo-plugin',
   name: 'Demo',
   version: '1.2.3',
+  authors: [{ name: 'Owner', link: 'https://github.com/owner' }],
+  repository: 'https://github.com/owner/repo',
   permissions: ['ui'],
   engines: { app: '^1.0.0', pluginApi: '^2.1.0', uiApi: '^2.1.0' },
   frontend: 'ui.mjs',

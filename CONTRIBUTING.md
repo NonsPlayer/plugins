@@ -77,6 +77,8 @@
 
 - `id` 与注册 ID 一致。
 - `version` 是合法 SemVer。
+- `authors` 必填：1 到 8 位作者，每项为 `{ "name": "...", "link": "https://..." }`，`name` 非空，`link` 可选且必须是公开的 HTTP(S) 链接。
+- `repository` 必填：公开的 HTTP(S) 代码仓库地址。
 - `permissions` 是字符串数组。
 - HTTP 与 WebSocket 默认可用，不声明网络权限或目标主机字段。
 - `engines` 包含 `app`、`pluginApi`、`uiApi`，值为合法 SemVer 范围。

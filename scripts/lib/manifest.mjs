@@ -12,7 +12,7 @@ function stringList(value) {
   return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : []
 }
 
-function validateAdapterAttribution(manifest, errors) {
+function validateAttribution(manifest, errors) {
   const authors = manifest.authors
   if (!Array.isArray(authors) || authors.length === 0 || authors.length > 8) {
     errors.push('manifest.authors must contain 1 to 8 authors')
@@ -63,6 +63,7 @@ export function validateManifest(manifest, expectedId) {
   if (typeof manifest.version !== 'string' || semver.valid(manifest.version) === null) {
     errors.push('manifest.version must be a valid SemVer')
   }
+  validateAttribution(manifest, errors)
 
   if (manifest.description !== undefined) {
     if (typeof manifest.description !== 'string' || manifest.description.length === 0 || manifest.description.length > 1024) {
@@ -150,7 +151,7 @@ export function validateAdapterManifest(manifest, expectedId) {
   if (typeof manifest.version !== 'string' || semver.valid(manifest.version) === null) {
     errors.push('manifest.version must be a valid SemVer')
   }
-  validateAdapterAttribution(manifest, errors)
+  validateAttribution(manifest, errors)
 
   const hasDescriptor = isPlainObject(manifest.descriptor)
   const hasProvider = isPlainObject(manifest.resourceProvider)
@@ -221,7 +222,7 @@ export function validateSourceManifest(manifest, expectedId) {
   if (typeof manifest.version !== 'string' || semver.valid(manifest.version) === null) {
     errors.push('manifest.version must be a valid SemVer')
   }
-  validateAdapterAttribution(manifest, errors)
+  validateAttribution(manifest, errors)
   if (!isPlainObject(manifest.source)) return [...errors, 'manifest.source is required']
   if (typeof manifest.source.id !== 'string' || !ID_PATTERN.test(manifest.source.id)) {
     errors.push('source.id must match ^[a-z][a-z0-9-]{0,63}$')

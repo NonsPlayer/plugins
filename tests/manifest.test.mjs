@@ -15,6 +15,8 @@ const manifest = {
   name: 'Demo',
   version: '1.2.3',
   description: 'A demo plugin',
+  authors: [{ name: 'Owner', link: 'https://github.com/owner' }],
+  repository: 'https://github.com/owner/demo-plugin',
   permissions: ['ui', 'storage'],
   engines: { app: '^1.0.0', pluginApi: '^2.1.0', uiApi: '^2.1.0' },
   frontend: 'ui.mjs',
@@ -40,6 +42,15 @@ test('requires engines', () => {
 test('requires an entry point', () => {
   const { frontend: _frontend, ...rest } = manifest
   assert.match(validateManifest(rest).join('; '), /backend or frontend/)
+})
+
+test('requires plugin authors and a public repository', () => {
+  const { authors: _authors, ...noAuthors } = manifest
+  assert.match(validateManifest(noAuthors).join('; '), /authors/)
+  const { repository: _repository, ...noRepository } = manifest
+  assert.match(validateManifest(noRepository).join('; '), /repository/)
+  assert.match(validateManifest({ ...manifest, authors: [] }).join('; '), /authors/)
+  assert.match(validateManifest({ ...manifest, repository: 'file:///repo' }).join('; '), /repository/)
 })
 
 test('rejects a backend that is not WASM', () => {
