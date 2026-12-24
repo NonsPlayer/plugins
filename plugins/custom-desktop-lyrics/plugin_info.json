@@ -1,0 +1,17 @@
+{
+  "id": "custom-desktop-lyrics",
+  "repository": "https://github.com/DQ-HollyLee/nons-desktop-lyrics-plugin",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "冬青-HollyLee",
+      "link": "https://github.com/DQ-HollyLee"
+    }
+  ],
+  "license": "GPL-3.0-only",
+  "labels": ["lyrics", "desktop", "windows"],
+  "preview": "https://raw.githubusercontent.com/DQ-HollyLee/nons-desktop-lyrics-plugin/main/docs/preview.png",
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  }
+}

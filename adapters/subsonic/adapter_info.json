@@ -1,0 +1,11 @@
+{
+  "id": "subsonic",
+  "repository": "https://github.com/Miaoyww/nons-adapter-subsonic",
+  "branch": "main",
+  "authors": [{ "name": "Miaoyww", "link": "https://github.com/Miaoyww" }],
+  "license": "MIT",
+  "labels": ["subsonic", "nas", "music"],
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  }
+}
