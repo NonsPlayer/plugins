@@ -1,0 +1,7 @@
+{
+  "id": "custom-desktop-lyrics",
+  "kind": "plugin",
+  "ok": false,
+  "checked_at": "2026-12-26T14:52:07.032Z",
+  "error": "no valid release for custom-desktop-lyrics (v2.0.0: manifest.authors must contain 1 to 8 authors)"
+}

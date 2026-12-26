@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "custom-desktop-lyrics",
+  "latest_version": "2.0.0",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/DQ-HollyLee/nons-desktop-lyrics-plugin/releases/tag/v2.0.0",
+      "name": "v2.0.0",
+      "tag_name": "v2.0.0",
+      "created_at": "2026-12-14T19:26:08Z",
+      "description": "# 自定义桌面歌词 v2.0.0\n\n首个公开版本：为 NonsPlayer 提供的 Windows 独立桌面歌词插件。\n\n> 仅支持 Windows 10/11；需要 NonsPlayer 1.12.10 或更新版本，并开启桌面开放 API。使用前请关闭 Nons 内置桌面歌词。\n\n## 功能\n\n- 独立无边框歌词窗口：锁定鼠标穿透，解锁后可拖动、缩放并记住位置尺寸。\n- 横排/竖排；系统字体枚举、自定义字体、自动字号、字重、对齐、双行。\n- 五类独立颜色：未唱、已唱、翻译、注音、第二句；「已唱/翻译/注音跟随未唱」开关。\n- AnimeLogon 式色标编辑器：多色标、hex/透明度、取色、位置、添加/删除/重置、预设。\n- 渐变方向：水平/垂直；每个字仍为普通纯色填充。\n- 翻译、注音、逐字进度、长歌词单向滚动、文字阴影、统一文字透明度。\n- 启动时自动显示歌词窗口（可选）；启动时打开设置页（可选）。\n- 全局显示/隐藏歌词快捷键（Win32 RegisterHotKey 守护进程；可录制/清除）。\n\n## 权限说明\n\n仅申请 `ui`、`window:manage`、`storage`、`process:spawn`，只声明 `overlay` 一个窗口。\n\n`process:spawn` 仅用于固定系统 PowerShell 辅助脚本（系统字体、Win32 无边框/置顶/穿透、窗口显隐、全局快捷键），不执行来自配置/歌词/网络的命令，无通用命令接口。详见仓库 `SECURITY.md`。\n\n## 开源协议\n\nGPL-3.0-only。已移除 AGPL 歌词解析依赖，TTML 解析由本项目 `frontend/ttml.ts` 原创实现；React/Nons SDK 由宿主提供，不打包进发布产物。详见 `LICENSE`、`THIRD-PARTY-NOTICES.md`。\n\n## 安装包\n\n- 文件：`custom-desktop-lyrics-2.0.0.zip`\n- 大小：31,707 字节\n- SHA-256：`711CE785D9EEEBF35FE157A8A7AC362C9764E757E4B270D5DD8CC7574D813234`\n- 内容：`manifest.json` + `ui.mjs`（根目录直接包含 manifest）\n\n## 安装\n\n1. 在 NonsPlayer「设置 → 网络与服务」开启桌面开放 API（默认端口 46321）。\n2. 关闭内置桌面歌词。\n3. 在「设置 → 插件 → 安装」选择本 ZIP（或插件商店收录后从商店安装）。\n4. 启用时阅读权限并勾选信任。\n5. 在插件设置中配置颜色、字体、启动显示或全局快捷键；锁定/解锁入口在插件设置页。\n",
+      "prerelease": false,
+      "asset": {
+        "id": 881352813,
+        "name": "custom-desktop-lyrics-2.0.0.zip",
+        "size": 31707,
+        "download_count": 4,
+        "created_at": "2026-12-14T19:26:37Z",
+        "browser_download_url": "https://github.com/DQ-HollyLee/nons-desktop-lyrics-plugin/releases/download/v2.0.0/custom-desktop-lyrics-2.0.0.zip",
+        "cdn_url": "https://nons-dist.miaoyww.top/plugin-custom-desktop-lyrics-2.0.0-711ce785d9eeebf3.zip",
+        "hash_md5": "8bd5f3d3d68238f4550ff776d3f48f26",
+        "hash_sha256": "711ce785d9eeebf35fe157a8a7ac362c9764e757e4b270d5dd8cc7574d813234"
+      },
+      "meta": {
+        "schema_version": 1,
+        "id": "custom-desktop-lyrics",
+        "name": "自定义桌面歌词",
+        "version": "2.0.0",
+        "description": "Windows 桌面歌词插件（NonsPlayer 1.12.10+）：支持五类独立颜色、AnimeLogon 式色标与渐变方向、翻译/注音、逐字进度、启动自动显示、全局快捷键与长歌词滚动。需要开启 Nons 桌面开放 API，并授权 process:spawn。",
+        "permissions": [
+          "ui",
+          "window:manage",
+          "storage",
+          "process:spawn"
+        ],
+        "httpHosts": null,
+        "fileRoots": null,
+        "engines": {
+          "app": "^1.12.10",
+          "pluginApi": "^3.0.0",
+          "uiApi": "^3.0.0"
+        },
+        "backend": null,
+        "frontend": "ui.mjs",
+        "total_download_count": 4
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": "2.0.0",
+      "tag_name": "v2.0.0",
+      "url": "https://github.com/DQ-HollyLee/nons-desktop-lyrics-plugin/releases/tag/v2.0.0",
+      "asset_url": "https://github.com/DQ-HollyLee/nons-desktop-lyrics-plugin/releases/download/v2.0.0/custom-desktop-lyrics-2.0.0.zip",
+      "size": 31707,
+      "created_at": "2026-12-14T19:26:08Z"
+    }
+  ]
+}

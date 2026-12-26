@@ -1,0 +1,49 @@
+{
+  "Ethanguoy": {
+    "name": "Ethanguoy",
+    "links": [
+      "https://github.com/Ethanguoy"
+    ],
+    "plugins": [
+      "lyric-island"
+    ],
+    "adapters": []
+  },
+  "Miaoyww": {
+    "name": "Miaoyww",
+    "links": [
+      "https://github.com/Miaoyww"
+    ],
+    "plugins": [
+      "dont-play-that-song"
+    ],
+    "adapters": [
+      "bilibili",
+      "jellyfin-emby",
+      "netease",
+      "qqmusic",
+      "subsonic"
+    ]
+  },
+  "NonsPlayer": {
+    "name": "NonsPlayer",
+    "links": [
+      "https://github.com/Miaoyww"
+    ],
+    "plugins": [
+      "ncm-converter",
+      "netease-island"
+    ],
+    "adapters": []
+  },
+  "冬青-HollyLee": {
+    "name": "冬青-HollyLee",
+    "links": [
+      "https://github.com/DQ-HollyLee"
+    ],
+    "plugins": [
+      "custom-desktop-lyrics"
+    ],
+    "adapters": []
+  }
+}

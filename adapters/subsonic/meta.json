@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "subsonic",
+  "name": "Subsonic",
+  "version": "0.3.0",
+  "description": "连接 Subsonic、Navidrome、OpenSubsonic、Airsonic、Gonic 等兼容音乐服务器。",
+  "contractVersion": 3,
+  "platforms": [
+    "subsonic"
+  ],
+  "searchPlatforms": [],
+  "permissions": {
+    "system": true,
+    "state": false,
+    "credentials": true
+  },
+  "total_download_count": 18
+}

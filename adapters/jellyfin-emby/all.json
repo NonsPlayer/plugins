@@ -1,0 +1,103 @@
+{
+  "record": {
+    "schema_version": 1,
+    "kind": "adapter",
+    "distribution": "component",
+    "id": "jellyfin-emby",
+    "repository": "https://github.com/Miaoyww/nons-adapter-jellyfin-emby",
+    "branch": "main",
+    "authors": [
+      {
+        "name": "Miaoyww",
+        "link": "https://github.com/Miaoyww"
+      }
+    ],
+    "license": "MIT",
+    "related_path": ".",
+    "labels": [
+      "jellyfin",
+      "emby",
+      "nas",
+      "music"
+    ],
+    "preview": null,
+    "introduction": {
+      "zh-CN": "introduction-zh_cn.md"
+    },
+    "deprecated": false,
+    "blocked": false
+  },
+  "release": {
+    "schema_version": 1,
+    "id": "jellyfin-emby",
+    "latest_version": "0.1.0",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/Miaoyww/nons-adapter-jellyfin-emby/releases/tag/v0.1.0",
+        "name": "v0.1.0",
+        "tag_name": "v0.1.0",
+        "created_at": "2026-12-24T07:12:25Z",
+        "description": "﻿Nons Jellyfin / Emby 适配器 v0.1.0\n\n- 账号密码连接 Jellyfin 或 Emby 媒体服务器，自动识别服务器类型，也可手动指定\n- 作为媒体库提供者浏览歌曲、专辑、歌手和歌单，支持搜索与分页\n- 喜欢状态读取与写入，封面通过适配器认证客户端解析并由宿主统一缓存\n- 同一时间连接一台服务器；直连播放服务器上的原始音频文件\r\n",
+        "prerelease": false,
+        "asset": {
+          "id": 932992474,
+          "name": "jellyfin-emby-v0.1.0.zip",
+          "size": 201530,
+          "download_count": 13,
+          "created_at": "2026-12-24T07:18:26Z",
+          "browser_download_url": "https://github.com/Miaoyww/nons-adapter-jellyfin-emby/releases/download/v0.1.0/jellyfin-emby-v0.1.0.zip",
+          "cdn_url": "https://nons-dist.miaoyww.top/adapter-jellyfin-emby-0.1.0-0b2edcb58eb22477.zip",
+          "hash_md5": "c1742063dfff2f30a1e9c9813da93244",
+          "hash_sha256": "0b2edcb58eb2247705c94b3005f7711ba9d8dce18ea2ccb61a337fbde8ce9898"
+        },
+        "meta": {
+          "schema_version": 1,
+          "id": "jellyfin-emby",
+          "name": "Jellyfin / Emby",
+          "version": "0.1.0",
+          "description": "连接 Jellyfin 或 Emby 媒体服务器，同一时间连接其中一台。",
+          "contractVersion": 3,
+          "platforms": [
+            "jellyfin-emby"
+          ],
+          "searchPlatforms": [],
+          "permissions": {
+            "system": true,
+            "state": false,
+            "credentials": true
+          },
+          "total_download_count": 13
+        }
+      }
+    ],
+    "history": [
+      {
+        "version": "0.1.0",
+        "tag_name": "v0.1.0",
+        "url": "https://github.com/Miaoyww/nons-adapter-jellyfin-emby/releases/tag/v0.1.0",
+        "asset_url": "https://github.com/Miaoyww/nons-adapter-jellyfin-emby/releases/download/v0.1.0/jellyfin-emby-v0.1.0.zip",
+        "size": 201530,
+        "created_at": "2026-12-24T07:12:25Z"
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "id": "jellyfin-emby",
+    "name": "Jellyfin / Emby",
+    "version": "0.1.0",
+    "description": "连接 Jellyfin 或 Emby 媒体服务器，同一时间连接其中一台。",
+    "contractVersion": 3,
+    "platforms": [
+      "jellyfin-emby"
+    ],
+    "searchPlatforms": [],
+    "permissions": {
+      "system": true,
+      "state": false,
+      "credentials": true
+    },
+    "total_download_count": 13
+  }
+}

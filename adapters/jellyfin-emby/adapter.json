@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "adapter",
+  "distribution": "component",
+  "id": "jellyfin-emby",
+  "repository": "https://github.com/Miaoyww/nons-adapter-jellyfin-emby",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Miaoyww",
+      "link": "https://github.com/Miaoyww"
+    }
+  ],
+  "license": "MIT",
+  "related_path": ".",
+  "labels": [
+    "jellyfin",
+    "emby",
+    "nas",
+    "music"
+  ],
+  "preview": null,
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  },
+  "deprecated": false,
+  "blocked": false
+}

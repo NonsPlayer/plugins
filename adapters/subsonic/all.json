@@ -1,0 +1,102 @@
+{
+  "record": {
+    "schema_version": 1,
+    "kind": "adapter",
+    "distribution": "component",
+    "id": "subsonic",
+    "repository": "https://github.com/Miaoyww/nons-adapter-subsonic",
+    "branch": "main",
+    "authors": [
+      {
+        "name": "Miaoyww",
+        "link": "https://github.com/Miaoyww"
+      }
+    ],
+    "license": "MIT",
+    "related_path": ".",
+    "labels": [
+      "subsonic",
+      "nas",
+      "music"
+    ],
+    "preview": null,
+    "introduction": {
+      "zh-CN": "introduction-zh_cn.md"
+    },
+    "deprecated": false,
+    "blocked": false
+  },
+  "release": {
+    "schema_version": 1,
+    "id": "subsonic",
+    "latest_version": "0.3.0",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/Miaoyww/nons-adapter-subsonic/releases/tag/v0.3.0",
+        "name": "v0.3.0",
+        "tag_name": "v0.3.0",
+        "created_at": "2026-12-24T06:43:46Z",
+        "description": "﻿Nons Subsonic / Navidrome 适配器 v0.3.0\n\n- 账号密码连接 Subsonic、Navidrome、OpenSubsonic、Airsonic、Gonic 等兼容音乐服务器\n- 作为媒体库提供者浏览歌曲、专辑、歌手和歌单，支持搜索与分页\n- 喜欢状态读取与写入，封面通过适配器认证客户端解析并由宿主统一缓存\n- 适配器设置可选择 96–320 kbps 服务器 MP3 转码，默认原始文件直连\r\n",
+        "prerelease": false,
+        "asset": {
+          "id": 932849432,
+          "name": "subsonic-0.3.0.zip",
+          "size": 204808,
+          "download_count": 18,
+          "created_at": "2026-12-24T06:44:13Z",
+          "browser_download_url": "https://github.com/Miaoyww/nons-adapter-subsonic/releases/download/v0.3.0/subsonic-0.3.0.zip",
+          "cdn_url": "https://nons-dist.miaoyww.top/adapter-subsonic-0.3.0-4157f72f883cecd9.zip",
+          "hash_md5": "9ffe640f4ad262ebe90e438f0f887e12",
+          "hash_sha256": "4157f72f883cecd9db1736b3761c1cb4af2378f273ee00b5fa04521fe31f3093"
+        },
+        "meta": {
+          "schema_version": 1,
+          "id": "subsonic",
+          "name": "Subsonic",
+          "version": "0.3.0",
+          "description": "连接 Subsonic、Navidrome、OpenSubsonic、Airsonic、Gonic 等兼容音乐服务器。",
+          "contractVersion": 3,
+          "platforms": [
+            "subsonic"
+          ],
+          "searchPlatforms": [],
+          "permissions": {
+            "system": true,
+            "state": false,
+            "credentials": true
+          },
+          "total_download_count": 18
+        }
+      }
+    ],
+    "history": [
+      {
+        "version": "0.3.0",
+        "tag_name": "v0.3.0",
+        "url": "https://github.com/Miaoyww/nons-adapter-subsonic/releases/tag/v0.3.0",
+        "asset_url": "https://github.com/Miaoyww/nons-adapter-subsonic/releases/download/v0.3.0/subsonic-0.3.0.zip",
+        "size": 204808,
+        "created_at": "2026-12-24T06:43:46Z"
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "id": "subsonic",
+    "name": "Subsonic",
+    "version": "0.3.0",
+    "description": "连接 Subsonic、Navidrome、OpenSubsonic、Airsonic、Gonic 等兼容音乐服务器。",
+    "contractVersion": 3,
+    "platforms": [
+      "subsonic"
+    ],
+    "searchPlatforms": [],
+    "permissions": {
+      "system": true,
+      "state": false,
+      "credentials": true
+    },
+    "total_download_count": 18
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "jellyfin-emby",
+  "name": "Jellyfin / Emby",
+  "version": "0.1.0",
+  "description": "连接 Jellyfin 或 Emby 媒体服务器，同一时间连接其中一台。",
+  "contractVersion": 3,
+  "platforms": [
+    "jellyfin-emby"
+  ],
+  "searchPlatforms": [],
+  "permissions": {
+    "system": true,
+    "state": false,
+    "credentials": true
+  },
+  "total_download_count": 13
+}

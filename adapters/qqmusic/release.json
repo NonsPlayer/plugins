@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "qqmusic",
+  "latest_version": "1.1.1",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/tag/v1.1.1",
+      "name": "v1.1.1",
+      "tag_name": "v1.1.1",
+      "created_at": "2026-12-24T08:01:02Z",
+      "description": "**Full Changelog**: https://github.com/Miaoyww/nons-adapter-qqmusic/compare/v1.1.0...v1.1.1",
+      "prerelease": false,
+      "asset": {
+        "id": 933195685,
+        "name": "qqmusic-v1.1.1.zip",
+        "size": 328536,
+        "download_count": 14,
+        "created_at": "2026-12-24T08:07:00Z",
+        "browser_download_url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/download/v1.1.1/qqmusic-v1.1.1.zip",
+        "cdn_url": "https://nons-dist.miaoyww.top/adapter-qqmusic-1.1.1-4a8125ea337eddd3.zip",
+        "hash_md5": "76b4bbc2450ebeb748dc0bd793164633",
+        "hash_sha256": "4a8125ea337eddd342270107c7b4d7fc9841661f02702af82b3f341ee4d9f48d"
+      },
+      "meta": {
+        "schema_version": 1,
+        "id": "qqmusic",
+        "name": "QQ 音乐",
+        "version": "1.1.1",
+        "description": null,
+        "contractVersion": 3,
+        "platforms": [
+          "qqmusic"
+        ],
+        "searchPlatforms": [],
+        "permissions": {
+          "system": true,
+          "state": true,
+          "credentials": true
+        },
+        "total_download_count": 370
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": "1.1.1",
+      "tag_name": "v1.1.1",
+      "url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/tag/v1.1.1",
+      "asset_url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/download/v1.1.1/qqmusic-v1.1.1.zip",
+      "size": 328536,
+      "created_at": "2026-12-24T08:01:02Z"
+    },
+    {
+      "version": "1.1.0",
+      "tag_name": "v1.1.0",
+      "url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/tag/v1.1.0",
+      "asset_url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/download/v1.1.0/qqmusic-v1.1.0.zip",
+      "size": 328454,
+      "created_at": "2026-12-24T07:12:49Z"
+    },
+    {
+      "version": "1.0.1",
+      "tag_name": "v1.0.1",
+      "url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/tag/v1.0.1",
+      "asset_url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/download/v1.0.1/qqmusic-v1.0.1.zip",
+      "size": 327714,
+      "created_at": "2026-12-10T04:47:15Z"
+    },
+    {
+      "version": "1.0.0",
+      "tag_name": "v1.0.0",
+      "url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/tag/v1.0.0",
+      "asset_url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/download/v1.0.0/qqmusic-v1.0.0.zip",
+      "size": 327701,
+      "created_at": "2026-11-05T14:15:02Z"
+    },
+    {
+      "version": "0.1.1",
+      "tag_name": "v0.1.1",
+      "url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/tag/v0.1.1",
+      "asset_url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/download/v0.1.1/qqmusic-v0.1.1.zip",
+      "size": 324861,
+      "created_at": "2026-10-30T11:32:44Z"
+    },
+    {
+      "version": "0.1.0",
+      "tag_name": "v0.1.0",
+      "url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/tag/v0.1.0",
+      "asset_url": "https://github.com/Miaoyww/nons-adapter-qqmusic/releases/download/v0.1.0/nsa-qqmusic-v0.1.0.zip",
+      "size": 323744,
+      "created_at": "2026-10-30T09:55:19Z"
+    }
+  ]
+}

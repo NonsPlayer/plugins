@@ -1,0 +1,7 @@
+{
+  "id": "lyric-island",
+  "kind": "plugin",
+  "ok": false,
+  "checked_at": "2026-12-26T14:52:08.461Z",
+  "error": "no valid release for lyric-island (v1.0.0: manifest.authors must contain 1 to 8 authors)"
+}
