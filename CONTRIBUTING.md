@@ -95,7 +95,8 @@
 - `repository` 必填：公开的 HTTP(S) 代码仓库地址。
 - 只声明 `descriptor`（完整平台适配器）或 `resourceProvider`（独立音源）之一。
 - `descriptor.source` 或 `resourceProvider.id` 与注册 ID 一致。
-- `displayName` 非空；`contractVersion` 为正整数；`permissions` 为对象，必填 `system`、`state`、`credentials` 布尔能力。
+- `displayName` 非空；`contractVersion` 为正整数（当前为 3，兼容 2）；`permissions` 为对象，必填 `system`、`state`、`credentials` 布尔能力。
+- `descriptor.capabilities` 支持 `search`、`browse`、`account`、`userLibrary`、`mediaLibrary`、`favorites`、`favoritesRead`、`playlistWrite`、`recommendations`、`privateFm`、`lyrics`、`lyricMatch`、`mv`、`download`、`playbackReport`。
 - HTTP 与 WebSocket 默认可用，无需声明网络权限或目标主机；旧包的 `httpHosts`、`websocketHosts`、`coverHosts` 仅作为可选展示声明兼容读取。
 - 资产内包含适配器 WASM Component（`adapter.component.wasm`）。
 - 适配器当前仍需由宿主随包或后续安装能力加载；目录只发布元数据与产物链接。

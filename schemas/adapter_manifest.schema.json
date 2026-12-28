@@ -152,8 +152,9 @@
           "description": "可解析的原始平台标识；不能包含 local，最多 16 个。"
         },
         "contractVersion": {
-          "const": 1,
-          "description": "适配器契约版本，当前固定为 1。"
+          "type": "integer",
+          "enum": [1, 2, 3],
+          "description": "适配器契约版本，当前为 3，兼容 2。"
         },
         "loginMethods": {
           "type": "array",
@@ -172,13 +173,17 @@
               "browse",
               "account",
               "userLibrary",
+              "mediaLibrary",
               "favorites",
               "favoritesRead",
               "playlistWrite",
               "recommendations",
               "privateFm",
               "lyrics",
-              "download"
+              "lyricMatch",
+              "mv",
+              "download",
+              "playbackReport"
             ]
           },
           "description": "适配器实现的能力集合。"
@@ -258,8 +263,9 @@
           "description": "音源功能描述，最多 1024 个字符。"
         },
         "contractVersion": {
-          "const": 1,
-          "description": "适配器契约版本，当前固定为 1。"
+          "type": "integer",
+          "enum": [1, 2, 3],
+          "description": "适配器契约版本，当前为 3，兼容 2。"
         },
         "platforms": {
           "type": "array",
