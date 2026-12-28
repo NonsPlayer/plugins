@@ -1,0 +1,16 @@
+{
+  "id": "discord-rpc",
+  "repository": "https://github.com/NonsPlayer/discord-rpc",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "NonsPlayer",
+      "link": "https://github.com/Miaoyww"
+    }
+  ],
+  "license": "GPL-3.0-only",
+  "labels": ["tool", "discord"],
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  }
+}

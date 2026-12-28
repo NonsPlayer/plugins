@@ -46,6 +46,106 @@
     },
     {
       "if": {
+        "properties": {
+          "permissions": {
+            "contains": {
+              "const": "ipc:connect"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": ["ipcChannels"],
+        "properties": {
+          "ipcChannels": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["ipcChannels"],
+        "properties": {
+          "ipcChannels": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "permissions": {
+            "contains": {
+              "const": "ipc:connect"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "permissions": {
+            "contains": {
+              "const": "process:spawn"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": ["processPrograms"],
+        "properties": {
+          "processPrograms": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["processPrograms"],
+        "properties": {
+          "processPrograms": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "permissions": {
+            "contains": {
+              "const": "process:spawn"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["contributes"],
+        "properties": {
+          "contributes": {
+            "required": ["songMenuHides"],
+            "properties": {
+              "songMenuHides": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "permissions": {
+            "contains": {
+              "const": "ui"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
         "required": ["contributes"],
         "properties": {
           "contributes": {
@@ -218,11 +318,13 @@
           "music:write",
           "player:read",
           "player:control",
+          "lyrics:read",
           "ui",
           "config",
           "files:data",
           "files:selected",
           "process:spawn",
+          "ipc:connect",
           "window:manage"
         ]
       },
@@ -236,6 +338,32 @@
         "const": "*"
       },
       "description": "文件访问范围；当前只允许 [\"*\"]，且必须同时声明 files:selected。"
+    },
+    "ipcChannels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9._\\-/*]+$"
+      },
+      "description": "声明 ipc:connect 权限时必填；允许连接的本机通道名称或单层 * 通配白名单。"
+    },
+    "processPrograms": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "\\S"
+      },
+      "description": "声明 process:spawn 权限时必填；允许启动的程序名、相对插件目录路径、绝对路径或 * 通配白名单。"
     },
     "engines": {
       "type": "object",
@@ -281,6 +409,7 @@
         },
         "views": {
           "type": "array",
+          "maxItems": 16,
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -290,12 +419,33 @@
                 "$ref": "#/$defs/id"
               },
               "slot": {
-                "const": "main.overlay"
+                "enum": ["main.overlay", "fullscreen.player.panel", "fullscreen.player.actions"]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "\\S",
+                "description": "全屏播放器面板页的显示名称。"
               },
               "export": {
                 "$ref": "#/$defs/export"
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "slot": {
+                      "const": "fullscreen.player.panel"
+                    }
+                  }
+                },
+                "then": {
+                  "required": ["label"]
+                }
+              }
+            ]
           }
         },
         "pages": {
@@ -386,6 +536,29 @@
             }
           },
           "description": "歌曲右键菜单贡献，最多 16 个。"
+        },
+        "songMenuHides": {
+          "type": "array",
+          "maxItems": 13,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "locate",
+              "play",
+              "next",
+              "download",
+              "like",
+              "add-to-playlist",
+              "open-folder",
+              "copy-path",
+              "edit-tags",
+              "details",
+              "delete-local",
+              "share",
+              "remove"
+            ]
+          },
+          "description": "启用插件时要隐藏的宿主自带歌曲右键菜单项，需要 ui 权限。"
         },
         "settings": {
           "type": "array"

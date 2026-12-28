@@ -80,6 +80,7 @@
 - `authors` 必填：1 到 8 位作者，每项为 `{ "name": "...", "link": "https://..." }`，`name` 非空，`link` 可选且必须是公开的 HTTP(S) 链接。
 - `repository` 必填：公开的 HTTP(S) 代码仓库地址。
 - `permissions` 是字符串数组。
+- 声明 `ipc:connect` 时必须在 `ipcChannels` 中显式列出允许连接的本机通道白名单；声明 `process:spawn` 时必须在 `processPrograms` 中显式列出允许启动的程序白名单；`contributes.songMenuHides` 须同时声明 `ui` 权限。
 - HTTP 与 WebSocket 默认可用，不声明网络权限或目标主机字段。
 - `engines` 包含 `app`、`pluginApi`、`uiApi`，值为合法 SemVer 范围。
 - 至少声明 `backend` 或 `frontend`：

@@ -111,6 +111,12 @@ function indexEntry(entry) {
     engines: entry.meta.engines,
     permissions: entry.meta.permissions,
     fileRoots: entry.meta.fileRoots ?? [],
+    ...(Array.isArray(entry.meta.ipcChannels) && entry.meta.ipcChannels.length > 0
+      ? { ipcChannels: entry.meta.ipcChannels }
+      : {}),
+    ...(Array.isArray(entry.meta.processPrograms) && entry.meta.processPrograms.length > 0
+      ? { processPrograms: entry.meta.processPrograms }
+      : {}),
   }
 }
 
