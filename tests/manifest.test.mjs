@@ -140,6 +140,45 @@ test('plugin manifest schema rejects network permission and host declarations', 
   assert.equal(validator({ ...manifest, httpHosts: ['example.org'] }), false)
 })
 
+test('plugin manifest validates ipcChannels, processPrograms, lyrics:read and songMenuHides', async () => {
+  const schema = await readJson(
+    new URL('../schemas/plugin_manifest.schema.json', import.meta.url),
+  )
+  const validator = new Ajv2020({ allErrors: true, strict: false }).compile(schema)
+  const validRich = {
+    ...manifest,
+    permissions: ['ui', 'lyrics:read', 'ipc:connect', 'process:spawn'],
+    ipcChannels: ['discord-ipc-*'],
+    processPrograms: ['ffmpeg'],
+    contributes: {
+      songMenuHides: ['share', 'download'],
+    },
+  }
+  assert.equal(validator(validRich), true)
+  assert.deepEqual(validateManifest(validRich, 'demo-plugin'), [])
+  assert.deepEqual(manifestSummary(validRich).ipcChannels, ['discord-ipc-*'])
+  assert.deepEqual(manifestSummary(validRich).processPrograms, ['ffmpeg'])
+
+  const missingIpcChannels = { ...manifest, permissions: ['ipc:connect'] }
+  assert.equal(validator(missingIpcChannels), false)
+  assert.match(validateManifest(missingIpcChannels).join('; '), /ipcChannels/)
+
+  const missingProcessPrograms = { ...manifest, permissions: ['process:spawn'] }
+  assert.equal(validator(missingProcessPrograms), false)
+  assert.match(validateManifest(missingProcessPrograms).join('; '), /processPrograms/)
+
+  const orphanProcessPrograms = { ...manifest, processPrograms: ['ffmpeg'] }
+  assert.equal(validator(orphanProcessPrograms), false)
+  assert.match(validateManifest(orphanProcessPrograms).join('; '), /process:spawn/)
+
+  const hideWithoutUi = {
+    ...manifest,
+    permissions: ['storage'],
+    contributes: { songMenuHides: ['share'] },
+  }
+  assert.equal(validator(hideWithoutUi), false)
+})
+
 test('requires an adapter version and a single descriptor', () => {
   const { version: _version, ...noVersion } = adapterManifest
   assert.match(validateAdapterManifest(noVersion).join('; '), /version/)

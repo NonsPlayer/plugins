@@ -109,10 +109,31 @@ export function validateManifest(manifest, expectedId) {
     }
   }
 
-  for (const key of ['fileRoots']) {
+  for (const key of ['fileRoots', 'ipcChannels', 'processPrograms']) {
     if (manifest[key] === undefined) continue
     if (!Array.isArray(manifest[key]) || !manifest[key].every((value) => typeof value === 'string')) {
       errors.push(`manifest.${key} must be an array of strings`)
+    }
+  }
+
+  if (Array.isArray(manifest.permissions)) {
+    const hasIpc = manifest.permissions.includes('ipc:connect')
+    const hasIpcChannels = Array.isArray(manifest.ipcChannels) && manifest.ipcChannels.length > 0
+    if (hasIpc && !hasIpcChannels) {
+      errors.push('manifest.ipcChannels must be non-empty when ipc:connect is declared')
+    }
+    if (hasIpcChannels && !hasIpc) {
+      errors.push('manifest.ipcChannels requires ipc:connect permission')
+    }
+
+    const hasSpawn = manifest.permissions.includes('process:spawn')
+    const hasProcessPrograms =
+      Array.isArray(manifest.processPrograms) && manifest.processPrograms.length > 0
+    if (hasSpawn && !hasProcessPrograms) {
+      errors.push('manifest.processPrograms must be non-empty when process:spawn is declared')
+    }
+    if (hasProcessPrograms && !hasSpawn) {
+      errors.push('manifest.processPrograms requires process:spawn permission')
     }
   }
 
@@ -127,6 +148,8 @@ export function manifestSummary(manifest) {
     description: manifest.description ?? null,
     permissions: manifest.permissions,
     fileRoots: manifest.fileRoots ?? null,
+    ipcChannels: manifest.ipcChannels ?? null,
+    processPrograms: manifest.processPrograms ?? null,
     engines: manifest.engines,
     backend: manifest.backend ?? null,
     frontend: manifest.frontend ?? null,
