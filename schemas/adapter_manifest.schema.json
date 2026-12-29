@@ -353,16 +353,12 @@
             }
           ],
           "properties": {
-            "state": {
-              "type": "boolean",
-              "const": false
-            },
             "credentials": {
               "type": "boolean",
               "const": false
             }
           },
-          "description": "音源适配器不能申请账号或状态存储权限。"
+          "description": "音源适配器不能申请账号权限。"
         }
       },
       "description": "独立音源适配器；包内需包含 adapter.component.wasm 或 dist/adapter.component.wasm。"
