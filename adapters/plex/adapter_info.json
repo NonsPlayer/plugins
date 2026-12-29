@@ -1,0 +1,11 @@
+{
+  "id": "plex",
+  "repository": "https://github.com/Miaoyww/nons-adapter-plex",
+  "branch": "main",
+  "authors": [{ "name": "Miaoyww", "link": "https://github.com/Miaoyww" }],
+  "license": "MIT",
+  "labels": ["plex", "nas", "music"],
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  }
+}
