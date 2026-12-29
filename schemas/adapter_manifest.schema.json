@@ -72,7 +72,7 @@
     "permissions": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["system", "state", "credentials"],
+      "required": ["state", "credentials"],
       "properties": {
         "httpHosts": {
           "$ref": "#/$defs/hostDeclarations",
@@ -83,7 +83,8 @@
           "description": "旧包兼容的 WebSocket 主机展示声明；可省略，不参与校验或授权。"
         },
         "system": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "旧包兼容字段；基础时钟与 64 KiB 安全随机数默认开放，新包可省略。"
         },
         "state": {
           "type": "boolean"
@@ -92,7 +93,7 @@
           "type": "boolean"
         }
       },
-      "description": "适配器网络与宿主能力授权。"
+      "description": "适配器宿主能力授权。"
     },
     "loginMethod": {
       "type": "object",
@@ -305,6 +306,61 @@
       "pattern": "\\{id\\}",
       "description": "HTTP(S) 链接模板，恰好包含一个 {id} 占位符。"
     },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "fields"],
+      "properties": {
+        "version": { "const": 1 },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "title", "schema", "default", "editor"],
+            "properties": {
+              "key": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9-]+$" },
+              "title": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "\\S" },
+              "description": { "type": "string", "maxLength": 1024 },
+              "schema": { "type": "object" },
+              "default": {},
+              "apply": { "const": "live" },
+              "group": { "type": ["string", "null"], "minLength": 1, "maxLength": 128 },
+              "editor": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind"],
+                "properties": {
+                  "kind": {
+                    "enum": ["text", "textarea", "number", "slider", "switch", "select", "multiselect", "color"]
+                  },
+                  "min": { "type": "number" },
+                  "max": { "type": "number" },
+                  "step": { "type": "number", "exclusiveMinimum": 0 },
+                  "unit": { "type": "string" },
+                  "options": {
+                    "type": "array",
+                    "maxItems": 128,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["label", "value"],
+                      "properties": {
+                        "label": { "type": "string", "minLength": 1, "pattern": "\\S" },
+                        "value": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "适配器非敏感设置项声明。"
+    },
     "descriptorManifest": {
       "type": "object",
       "additionalProperties": false,
@@ -322,11 +378,21 @@
         "descriptor": {
           "$ref": "#/$defs/sourceDescriptor"
         },
+        "settings": {
+          "$ref": "#/$defs/settings"
+        },
+        "connectionMethods": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/loginMethod"
+          }
+        },
         "permissions": {
           "$ref": "#/$defs/permissions"
         }
       },
-      "description": "完整平台适配器；包内需包含 adapter.component.wasm 或 dist/adapter.component.wasm。"
+      "description": "完整平台适配器；包内需包含 adapter.component.wasm 或 adapter.js（位于包根或 dist/）。"
     },
     "resourceProviderManifest": {
       "type": "object",
@@ -345,6 +411,9 @@
         "resourceProvider": {
           "$ref": "#/$defs/resourceProviderDescriptor"
         },
+        "settings": {
+          "$ref": "#/$defs/settings"
+        },
         "permissions": {
           "type": "object",
           "allOf": [
@@ -361,7 +430,7 @@
           "description": "音源适配器不能申请账号权限。"
         }
       },
-      "description": "独立音源适配器；包内需包含 adapter.component.wasm 或 dist/adapter.component.wasm。"
+      "description": "独立音源适配器；包内需包含 adapter.component.wasm 或 adapter.js（位于包根或 dist/）。"
     },
     "sourceManifest": {
       "type": "object",

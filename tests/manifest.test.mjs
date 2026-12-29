@@ -53,8 +53,10 @@ test('requires plugin authors and a public repository', () => {
   assert.match(validateManifest({ ...manifest, repository: 'file:///repo' }).join('; '), /repository/)
 })
 
-test('rejects a backend that is not WASM', () => {
-  assert.match(validateManifest({ ...manifest, frontend: undefined, backend: 'backend.js' }).join('; '), /\.wasm/)
+test('accepts WASM and QuickJS backends and rejects other extensions', () => {
+  assert.deepEqual(validateManifest({ ...manifest, frontend: undefined, backend: 'backend.wasm' }, 'demo-plugin'), [])
+  assert.deepEqual(validateManifest({ ...manifest, frontend: undefined, backend: 'backend.js' }, 'demo-plugin'), [])
+  assert.match(validateManifest({ ...manifest, frontend: undefined, backend: 'backend.ts' }).join('; '), /\.wasm or \.js/)
 })
 
 test('summarizes the manifest', () => {
@@ -199,11 +201,29 @@ test('requires adapter authors and a public repository', () => {
   assert.match(validateAdapterManifest({ ...adapterManifest, repository: 'file:///repo' }).join('; '), /repository/)
 })
 
-test('adapter manifest schema requires authors and repository', async () => {
+test('adapter manifest schema requires authors and repository and allows optional system & settings', async () => {
   const validator = await loadRegistrationValidator(
     new URL('../schemas/adapter_manifest.schema.json', import.meta.url),
   )
   assert.equal(validator(adapterManifest), true)
+  const withoutSystemAndWithSettings = {
+    ...adapterManifest,
+    permissions: { state: true, credentials: false },
+    settings: {
+      version: 1,
+      fields: [
+        {
+          key: 'source',
+          title: '音源',
+          schema: { type: 'string' },
+          default: 'auto',
+          apply: 'live',
+          editor: { kind: 'text' },
+        },
+      ],
+    },
+  }
+  assert.equal(validator(withoutSystemAndWithSettings), true)
   const { authors: _authors, ...noAuthors } = adapterManifest
   assert.equal(validator(noAuthors), false)
   const { repository: _repository, ...noRepository } = adapterManifest

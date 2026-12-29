@@ -291,8 +291,8 @@
     },
     "backend": {
       "type": ["string", "null"],
-      "pattern": "\\.wasm$",
-      "description": "WASM 后端入口，相对于插件包根目录。"
+      "pattern": "\\.(wasm|js)$",
+      "description": "后端入口（WASM Component `.wasm` 或原生 QuickJS 单文件 `.js`），相对于插件包根目录。"
     },
     "frontend": {
       "type": ["string", "null"],

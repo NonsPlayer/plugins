@@ -96,8 +96,8 @@ export function validateManifest(manifest, expectedId) {
       errors.push(`manifest.${key} must be a string`)
       continue
     }
-    if (key === 'backend' && !manifest[key].endsWith('.wasm')) {
-      errors.push('manifest.backend must end with .wasm')
+    if (key === 'backend' && !manifest[key].endsWith('.wasm') && !manifest[key].endsWith('.js')) {
+      errors.push('manifest.backend must end with .wasm or .js')
     }
     if (key === 'frontend' && !manifest[key].endsWith('.mjs')) {
       errors.push('manifest.frontend must end with .mjs')

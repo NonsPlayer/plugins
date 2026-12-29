@@ -84,7 +84,7 @@
 - HTTP 与 WebSocket 默认可用，不声明网络权限或目标主机字段。
 - `engines` 包含 `app`、`pluginApi`、`uiApi`，值为合法 SemVer 范围。
 - 至少声明 `backend` 或 `frontend`：
-  - `backend` 必须以 `.wasm` 结尾，不超过 16 MiB。
+  - `backend` 必须以 `.wasm` 或 `.js`（原生 QuickJS 单文件脚本）结尾，受整体 64 MiB 解压包上限约束。
   - `frontend` 必须以 `.mjs` 结尾，不超过 8 MiB。
 - 权限和资源限制以宿主实际校验为准；目录侧只做结构校验。
 
@@ -95,10 +95,11 @@
 - `repository` 必填：公开的 HTTP(S) 代码仓库地址。
 - 只声明 `descriptor`（完整平台适配器）或 `resourceProvider`（独立音源）之一。
 - `descriptor.source` 或 `resourceProvider.id` 与注册 ID 一致。
-- `displayName` 非空；`contractVersion` 为正整数（当前为 3，兼容 2）；`permissions` 为对象，必填 `system`、`state`、`credentials` 布尔能力。
+- `displayName` 非空；`contractVersion` 为正整数（当前为 3，兼容 2）；`permissions` 为对象，必填 `state`、`credentials` 布尔能力（`system` 为旧包可选兼容字段，基础时钟与 64 KiB 安全随机数默认开放）。
+- 可选声明 `settings`（非敏感设置项）与 `connectionMethods`（完整平台适配器连接表单）。
 - `descriptor.capabilities` 支持 `search`、`browse`、`account`、`userLibrary`、`mediaLibrary`、`favorites`、`favoritesRead`、`playlistWrite`、`recommendations`、`privateFm`、`lyrics`、`lyricMatch`、`mv`、`download`、`playbackReport`。
 - HTTP 与 WebSocket 默认可用，无需声明网络权限或目标主机；旧包的 `httpHosts`、`websocketHosts`、`coverHosts` 仅作为可选展示声明兼容读取。
-- 资产内包含适配器 WASM Component（`adapter.component.wasm`）。
+- 资产内包含预构建适配器入口：WASM Component（`adapter.component.wasm`）或原生 QuickJS 单文件脚本（`adapter.js`），位于包根目录或 `dist/`，商店分发类型统一使用 `distribution: "component"`。
 - 适配器当前仍需由宿主随包或后续安装能力加载；目录只发布元数据与产物链接。
 
 ### 原生源码条目
