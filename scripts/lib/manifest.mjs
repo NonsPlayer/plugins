@@ -167,6 +167,62 @@ export function adapterDescriptor(manifest) {
   return null
 }
 
+const SETTING_KEY_PATTERN = /^[a-z0-9-]{1,64}$/
+const SETTING_EDITOR_KINDS = new Set([
+  'text',
+  'textarea',
+  'number',
+  'slider',
+  'switch',
+  'select',
+  'multiselect',
+  'color',
+])
+
+function validateAdapterSettings(settings, errors) {
+  if (settings === undefined) return
+  if (!isPlainObject(settings)) {
+    errors.push('manifest.settings must be an object')
+    return
+  }
+  if (settings.version !== 1) {
+    errors.push('manifest.settings.version must be 1')
+  }
+  if (!Array.isArray(settings.fields) || settings.fields.length === 0 || settings.fields.length > 64) {
+    errors.push('manifest.settings.fields must contain 1 to 64 fields')
+    return
+  }
+  const seenKeys = new Set()
+  for (const field of settings.fields) {
+    if (!isPlainObject(field)) {
+      errors.push('manifest.settings.fields[] must be an object')
+      continue
+    }
+    if (typeof field.key !== 'string' || !SETTING_KEY_PATTERN.test(field.key)) {
+      errors.push('manifest.settings.fields[].key must match ^[a-z0-9-]{1,64}$')
+    } else if (seenKeys.has(field.key)) {
+      errors.push(`manifest.settings.fields contains duplicate key ${field.key}`)
+    } else {
+      seenKeys.add(field.key)
+    }
+    if (typeof field.title !== 'string' || field.title.trim().length === 0 || field.title.length > 128) {
+      errors.push('manifest.settings.fields[].title must be a non-empty string of at most 128 characters')
+    }
+    if (!isPlainObject(field.schema)) {
+      errors.push(`manifest.settings.${field.key ?? '?'}.schema must be an object`)
+    }
+    if (!Object.hasOwn(field, 'default')) {
+      errors.push(`manifest.settings.${field.key ?? '?'}.default is required`)
+    }
+    if (field.apply !== undefined && field.apply !== 'live') {
+      errors.push(`manifest.settings.${field.key ?? '?'}.apply must be "live"`)
+    }
+    if (!isPlainObject(field.editor) || !SETTING_EDITOR_KINDS.has(field.editor.kind)) {
+      errors.push(`manifest.settings.${field.key ?? '?'}.editor.kind is invalid`)
+    }
+  }
+}
+
 export function validateAdapterManifest(manifest, expectedId) {
   if (!isPlainObject(manifest)) return ['manifest must be a JSON object']
 
@@ -186,15 +242,23 @@ export function validateAdapterManifest(manifest, expectedId) {
   const descriptor = adapterDescriptor(manifest)
   if (typeof descriptor.id !== 'string' || !ID_PATTERN.test(descriptor.id)) {
     errors.push(`${hasDescriptor ? 'descriptor.source' : 'resourceProvider.id'} must match ^[a-z][a-z0-9-]{0,63}$`)
-  } else if (expectedId && descriptor.id !== expectedId) {
-    errors.push(`adapter id ${descriptor.id} does not match registration id ${expectedId}`)
+  } else {
+    if (hasDescriptor && descriptor.id === 'local') {
+      errors.push('descriptor.source must not be local')
+    }
+    if (hasProvider && (descriptor.id === 'local' || descriptor.id === 'official')) {
+      errors.push('resourceProvider.id must not be local or official')
+    }
+    if (expectedId && descriptor.id !== expectedId) {
+      errors.push(`adapter id ${descriptor.id} does not match registration id ${expectedId}`)
+    }
   }
 
   const value = descriptor.value
   if (typeof value.displayName !== 'string' || value.displayName.trim().length === 0) {
     errors.push('adapter displayName is required')
   }
-  if (value.description !== undefined) {
+  if (value.description !== undefined && value.description !== null) {
     if (
       typeof value.description !== 'string' ||
       value.description.trim().length === 0 ||
@@ -212,8 +276,53 @@ export function validateAdapterManifest(manifest, expectedId) {
       errors.push(`adapter ${key} must be an array of strings`)
     }
   }
+  if (hasProvider) {
+    if (!Array.isArray(value.platforms) || value.platforms.length === 0 || value.platforms.length > 16) {
+      errors.push('resourceProvider.platforms must contain 1 to 16 platforms')
+    } else {
+      if (value.platforms.includes('local')) {
+        errors.push('resourceProvider.platforms must not include local')
+      }
+      if (Array.isArray(value.searchPlatforms)) {
+        const supported = new Set(value.platforms)
+        for (const platform of value.searchPlatforms) {
+          if (!supported.has(platform)) {
+            errors.push(`resourceProvider.searchPlatforms entry ${platform} must be listed in platforms`)
+          }
+        }
+      }
+    }
+    if (manifest.connectionMethods !== undefined) {
+      errors.push('resourceProvider manifest must not declare connectionMethods')
+    }
+  } else if (manifest.connectionMethods !== undefined) {
+    if (!Array.isArray(manifest.connectionMethods) || manifest.connectionMethods.length > 8) {
+      errors.push('manifest.connectionMethods must be an array of at most 8 login methods')
+    } else if (
+      manifest.connectionMethods.length > 0 &&
+      (!Array.isArray(value.capabilities) || !value.capabilities.includes('account'))
+    ) {
+      errors.push('manifest.connectionMethods requires account capability')
+    }
+  }
+
+  validateAdapterSettings(manifest.settings, errors)
+
   if (!isPlainObject(manifest.permissions)) {
     errors.push('manifest.permissions is required')
+  } else {
+    if (typeof manifest.permissions.state !== 'boolean') {
+      errors.push('manifest.permissions.state must be a boolean')
+    }
+    if (typeof manifest.permissions.credentials !== 'boolean') {
+      errors.push('manifest.permissions.credentials must be a boolean')
+    }
+    if (manifest.permissions.system !== undefined && typeof manifest.permissions.system !== 'boolean') {
+      errors.push('manifest.permissions.system must be a boolean when declared')
+    }
+    if (hasProvider && manifest.permissions.credentials === true) {
+      errors.push('resourceProvider cannot request permissions.credentials')
+    }
   }
 
   return errors

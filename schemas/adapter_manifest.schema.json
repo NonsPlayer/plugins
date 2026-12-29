@@ -134,7 +134,7 @@
           "description": "适配器显示名称，上限按宿主校验为 256 字节。"
         },
         "description": {
-          "type": "string",
+          "type": ["string", "null"],
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "\\S",
@@ -257,7 +257,7 @@
           "description": "音源显示名称，上限按宿主校验为 256 字节。"
         },
         "description": {
-          "type": "string",
+          "type": ["string", "null"],
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "\\S",
@@ -392,6 +392,34 @@
           "$ref": "#/$defs/permissions"
         }
       },
+      "allOf": [
+        {
+          "if": {
+            "required": ["connectionMethods"],
+            "properties": {
+              "connectionMethods": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "descriptor": {
+                "type": "object",
+                "properties": {
+                  "capabilities": {
+                    "type": "array",
+                    "contains": {
+                      "const": "account"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "description": "完整平台适配器；包内需包含 adapter.component.wasm 或 adapter.js（位于包根或 dist/）。"
     },
     "resourceProviderManifest": {

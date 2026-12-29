@@ -224,6 +224,48 @@ test('adapter manifest schema requires authors and repository and allows optiona
     },
   }
   assert.equal(validator(withoutSystemAndWithSettings), true)
+  assert.deepEqual(validateAdapterManifest(withoutSystemAndWithSettings, 'demo-adapter'), [])
+
+  const withNullDescription = {
+    ...withoutSystemAndWithSettings,
+    resourceProvider: { ...withoutSystemAndWithSettings.resourceProvider, description: null },
+  }
+  assert.equal(validator(withNullDescription), true)
+  assert.deepEqual(validateAdapterManifest(withNullDescription, 'demo-adapter'), [])
+
+  const providerWithCredentials = {
+    ...withoutSystemAndWithSettings,
+    permissions: { state: true, credentials: true },
+  }
+  assert.equal(validator(providerWithCredentials), false)
+  assert.match(validateAdapterManifest(providerWithCredentials).join('; '), /credentials/)
+
+  const providerBadSearch = {
+    ...withoutSystemAndWithSettings,
+    resourceProvider: {
+      ...withoutSystemAndWithSettings.resourceProvider,
+      searchPlatforms: ['qqmusic'],
+    },
+  }
+  assert.match(validateAdapterManifest(providerBadSearch).join('; '), /searchPlatforms/)
+
+  const platformWithConnectionNoAccount = {
+    version: '2.0.0',
+    authors: [{ name: 'Owner' }],
+    repository: 'https://github.com/owner/demo-platform',
+    descriptor: {
+      source: 'demo-platform',
+      displayName: 'Demo Platform',
+      contractVersion: 3,
+      platforms: ['demo-platform'],
+      capabilities: ['search'],
+    },
+    connectionMethods: [{ id: 'password', label: '账号密码' }],
+    permissions: { state: true, credentials: true },
+  }
+  assert.equal(validator(platformWithConnectionNoAccount), false)
+  assert.match(validateAdapterManifest(platformWithConnectionNoAccount).join('; '), /account/)
+
   const { authors: _authors, ...noAuthors } = adapterManifest
   assert.equal(validator(noAuthors), false)
   const { repository: _repository, ...noRepository } = adapterManifest
