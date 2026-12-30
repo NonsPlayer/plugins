@@ -1,0 +1,16 @@
+{
+  "id": "lxmusic",
+  "repository": "https://github.com/Miaoyww/nons-adapter-lxmusic",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Miaoyww",
+      "link": "https://github.com/Miaoyww"
+    }
+  ],
+  "license": "MIT",
+  "labels": ["lxmusic", "music", "search"],
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  }
+}
