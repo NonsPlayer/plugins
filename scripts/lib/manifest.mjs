@@ -308,6 +308,10 @@ export function validateAdapterManifest(manifest, expectedId) {
 
   validateAdapterSettings(manifest.settings, errors)
 
+  if (manifest.lifecycle !== undefined && manifest.lifecycle !== 'pooled' && manifest.lifecycle !== 'persistent') {
+    errors.push('manifest.lifecycle must be "pooled" or "persistent"')
+  }
+
   if (!isPlainObject(manifest.permissions)) {
     errors.push('manifest.permissions is required')
   } else {

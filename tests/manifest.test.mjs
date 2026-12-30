@@ -266,6 +266,14 @@ test('adapter manifest schema requires authors and repository and allows optiona
   assert.equal(validator(platformWithConnectionNoAccount), false)
   assert.match(validateAdapterManifest(platformWithConnectionNoAccount).join('; '), /account/)
 
+  const withLifecycle = { ...withoutSystemAndWithSettings, lifecycle: 'persistent' }
+  assert.equal(validator(withLifecycle), true)
+  assert.deepEqual(validateAdapterManifest(withLifecycle, 'demo-adapter'), [])
+
+  const badLifecycle = { ...withoutSystemAndWithSettings, lifecycle: 'daemon' }
+  assert.equal(validator(badLifecycle), false)
+  assert.match(validateAdapterManifest(badLifecycle).join('; '), /lifecycle/)
+
   const { authors: _authors, ...noAuthors } = adapterManifest
   assert.equal(validator(noAuthors), false)
   const { repository: _repository, ...noRepository } = adapterManifest
