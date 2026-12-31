@@ -1,0 +1,16 @@
+{
+  "id": "qishui",
+  "repository": "https://github.com/Miaoyww/nons-adapter-qishui",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Miaoyww",
+      "link": "https://github.com/Miaoyww"
+    }
+  ],
+  "license": "MIT",
+  "labels": ["qishui", "music", "lyrics"],
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  }
+}
