@@ -1,0 +1,16 @@
+{
+  "id": "applemusic",
+  "repository": "https://github.com/Miaoyww/nons-adapter-applemusic",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Miaoyww",
+      "link": "https://github.com/Miaoyww"
+    }
+  ],
+  "license": "GPL-3.0-only",
+  "labels": ["applemusic", "music"],
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  }
+}
