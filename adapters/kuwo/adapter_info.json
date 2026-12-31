@@ -1,0 +1,16 @@
+{
+  "id": "kuwo",
+  "repository": "https://github.com/Miaoyww/nons-adapter-kuwo",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Miaoyww",
+      "link": "https://github.com/Miaoyww"
+    }
+  ],
+  "license": "MIT",
+  "labels": ["kuwo", "music", "lyrics"],
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  }
+}
