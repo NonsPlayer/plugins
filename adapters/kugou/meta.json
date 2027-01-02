@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "kugou",
+  "name": "酷狗音乐",
+  "version": "1.0.0",
+  "description": "酷狗音乐在线适配器：支持歌曲、专辑、艺人、歌单的搜索与详情浏览，提供歌词、按宿主音质档位解析并校验的明文播放直链，以及 Cookie 导入登录、个人歌单与收藏管理。",
+  "contractVersion": 3,
+  "platforms": [
+    "kugou"
+  ],
+  "searchPlatforms": [],
+  "permissions": {
+    "system": false,
+    "state": true,
+    "credentials": true
+  },
+  "total_download_count": 19
+}

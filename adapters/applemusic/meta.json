@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "applemusic",
+  "name": "Apple Music",
+  "version": "1.0.0",
+  "description": "Apple Music 公开目录适配器：浏览与搜索歌曲、专辑、艺人和歌单，并播放 30–90 秒公开试听预览。完整 ALAC/Hi-Res 播放需要原生解密，不在本适配器能力内。",
+  "contractVersion": 3,
+  "platforms": [
+    "applemusic"
+  ],
+  "searchPlatforms": [],
+  "permissions": {
+    "system": false,
+    "state": true,
+    "credentials": false
+  },
+  "total_download_count": 17
+}

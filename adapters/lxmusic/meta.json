@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "lxmusic",
+  "name": "洛雪音源",
+  "version": "1.0.0",
+  "description": "内置 20 个洛雪（LX Music）自定义源脚本的备用音源，支持网易云、QQ 音乐、酷狗、酷我、咪咕五平台的取址与搜索。",
+  "contractVersion": 3,
+  "platforms": [
+    "netease",
+    "qqmusic",
+    "kugou",
+    "kuwo",
+    "migu"
+  ],
+  "searchPlatforms": [
+    "netease",
+    "qqmusic",
+    "kugou",
+    "kuwo",
+    "migu"
+  ],
+  "permissions": {
+    "system": false,
+    "state": true,
+    "credentials": false
+  },
+  "total_download_count": 36
+}

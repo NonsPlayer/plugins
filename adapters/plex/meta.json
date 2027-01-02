@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "plex",
+  "name": "Plex",
+  "version": "0.1.0",
+  "description": "连接 Plex Media Server，浏览音乐资料库、搜索并播放原始音频。",
+  "contractVersion": 3,
+  "platforms": [
+    "plex"
+  ],
+  "searchPlatforms": [],
+  "permissions": {
+    "system": true,
+    "state": false,
+    "credentials": true
+  },
+  "total_download_count": 37
+}

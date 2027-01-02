@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "custom-desktop-lyrics",
+  "name": "自定义桌面歌词",
+  "version": "2.0.0",
+  "description": "Windows 桌面歌词插件（NonsPlayer 1.12.10+）：支持五类独立颜色、AnimeLogon 式色标与渐变方向、翻译/注音、逐字进度、启动自动显示、全局快捷键与长歌词滚动。需要开启 Nons 桌面开放 API，并授权 process:spawn。",
+  "permissions": [
+    "ui",
+    "window:manage",
+    "storage",
+    "process:spawn"
+  ],
+  "httpHosts": null,
+  "fileRoots": null,
+  "engines": {
+    "app": "^1.12.10",
+    "pluginApi": "^3.0.0",
+    "uiApi": "^3.0.0"
+  },
+  "backend": null,
+  "frontend": "ui.mjs",
+  "total_download_count": 4
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "plugin",
+  "id": "lyric-island",
+  "repository": "https://github.com/Ethanguoy/lyric-island",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Ethanguoy",
+      "link": "https://github.com/Ethanguoy"
+    }
+  ],
+  "license": "AGPL-3.0-only",
+  "related_path": ".",
+  "labels": [
+    "tool",
+    "lyrics",
+    "taskbar"
+  ],
+  "preview": "https://raw.githubusercontent.com/Ethanguoy/lyric-island/main/docs/screenshots/preview.png",
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  },
+  "deprecated": false,
+  "blocked": false
+}

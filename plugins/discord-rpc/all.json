@@ -1,0 +1,130 @@
+{
+  "record": {
+    "schema_version": 1,
+    "kind": "plugin",
+    "id": "discord-rpc",
+    "repository": "https://github.com/NonsPlayer/discord-rpc",
+    "branch": "main",
+    "authors": [
+      {
+        "name": "NonsPlayer",
+        "link": "https://github.com/Miaoyww"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "related_path": ".",
+    "labels": [
+      "tool",
+      "discord"
+    ],
+    "preview": null,
+    "introduction": {
+      "zh-CN": "introduction-zh_cn.md"
+    },
+    "deprecated": false,
+    "blocked": false
+  },
+  "release": {
+    "schema_version": 1,
+    "id": "discord-rpc",
+    "latest_version": "1.0.1",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/NonsPlayer/discord-rpc/releases/tag/v1.0.1",
+        "name": "v1.0.1",
+        "tag_name": "v1.0.1",
+        "created_at": "2026-12-31T05:22:53Z",
+        "description": "**Full Changelog**: https://github.com/NonsPlayer/discord-rpc/compare/v1.0.0...v1.0.1",
+        "prerelease": false,
+        "asset": {
+          "id": 976139973,
+          "name": "discord-rpc-1.0.1.zip",
+          "size": 5501,
+          "download_count": 23,
+          "created_at": "2026-12-31T05:23:18Z",
+          "browser_download_url": "https://github.com/NonsPlayer/discord-rpc/releases/download/v1.0.1/discord-rpc-1.0.1.zip",
+          "cdn_url": "https://nons-dist.miaoyww.top/plugin-discord-rpc-1.0.1-a6b582d409ef4c38.zip",
+          "hash_md5": "c1e5f589ebfdbd5a6a321f41a9487fc4",
+          "hash_sha256": "a6b582d409ef4c38aeb6d91ea94fc57639ed80b22e4e00681a9a5e6c208c7653"
+        },
+        "meta": {
+          "schema_version": 1,
+          "id": "discord-rpc",
+          "name": "Discord RPC",
+          "version": "1.0.1",
+          "description": "在 Discord 个人资料上显示 NonsPlayer 当前正在播放的歌曲、歌手、封面和进度。",
+          "permissions": [
+            "ui",
+            "config",
+            "player:read",
+            "ipc:connect"
+          ],
+          "fileRoots": null,
+          "ipcChannels": [
+            "discord-ipc-*",
+            "app/com.discordapp.Discord/discord-ipc-*",
+            "snap.discord/discord-ipc-*",
+            ".flatpak/dev.vencord.Vesktop/xdg-run/discord-ipc-*"
+          ],
+          "processPrograms": null,
+          "engines": {
+            "app": "^2.0.0",
+            "pluginApi": "^3.2.0",
+            "uiApi": "^3.2.0"
+          },
+          "backend": null,
+          "frontend": "ui.mjs",
+          "total_download_count": 65
+        }
+      }
+    ],
+    "history": [
+      {
+        "version": "1.0.1",
+        "tag_name": "v1.0.1",
+        "url": "https://github.com/NonsPlayer/discord-rpc/releases/tag/v1.0.1",
+        "asset_url": "https://github.com/NonsPlayer/discord-rpc/releases/download/v1.0.1/discord-rpc-1.0.1.zip",
+        "size": 5501,
+        "created_at": "2026-12-31T05:22:53Z"
+      },
+      {
+        "version": "1.0.0",
+        "tag_name": "v1.0.0",
+        "url": "https://github.com/NonsPlayer/discord-rpc/releases/tag/v1.0.0",
+        "asset_url": "https://github.com/NonsPlayer/discord-rpc/releases/download/v1.0.0/discord-rpc-1.0.0.zip",
+        "size": 5497,
+        "created_at": "2026-12-28T06:12:23Z"
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "id": "discord-rpc",
+    "name": "Discord RPC",
+    "version": "1.0.1",
+    "description": "在 Discord 个人资料上显示 NonsPlayer 当前正在播放的歌曲、歌手、封面和进度。",
+    "permissions": [
+      "ui",
+      "config",
+      "player:read",
+      "ipc:connect"
+    ],
+    "fileRoots": null,
+    "ipcChannels": [
+      "discord-ipc-*",
+      "app/com.discordapp.Discord/discord-ipc-*",
+      "snap.discord/discord-ipc-*",
+      ".flatpak/dev.vencord.Vesktop/xdg-run/discord-ipc-*"
+    ],
+    "processPrograms": null,
+    "engines": {
+      "app": "^2.0.0",
+      "pluginApi": "^3.2.0",
+      "uiApi": "^3.2.0"
+    },
+    "backend": null,
+    "frontend": "ui.mjs",
+    "total_download_count": 65
+  }
+}

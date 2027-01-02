@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "adapter",
+  "distribution": "component",
+  "id": "subsonic",
+  "repository": "https://github.com/Miaoyww/nons-adapter-subsonic",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Miaoyww",
+      "link": "https://github.com/Miaoyww"
+    }
+  ],
+  "license": "MIT",
+  "related_path": ".",
+  "labels": [
+    "subsonic",
+    "nas",
+    "music"
+  ],
+  "preview": null,
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  },
+  "deprecated": false,
+  "blocked": false
+}

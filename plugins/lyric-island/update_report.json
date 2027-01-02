@@ -1,0 +1,7 @@
+{
+  "id": "lyric-island",
+  "kind": "plugin",
+  "ok": false,
+  "checked_at": "2027-01-02T10:49:08.451Z",
+  "error": "no valid release for lyric-island (v1.1.5: manifest.authors must contain 1 to 8 authors; v1.0.0: manifest.authors must contain 1 to 8 authors; manifest.processPrograms must be non-empty when process:spawn is declared)"
+}

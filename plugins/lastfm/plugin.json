@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "plugin",
+  "id": "lastfm",
+  "repository": "https://github.com/Miaoyww/nons-plugin-lastfm",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "NonsPlayer",
+      "link": "https://github.com/Miaoyww"
+    }
+  ],
+  "license": "GPL-3.0-only",
+  "related_path": ".",
+  "labels": [
+    "lastfm",
+    "scrobble"
+  ],
+  "preview": null,
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  },
+  "deprecated": false,
+  "blocked": false
+}

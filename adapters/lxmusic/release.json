@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "lxmusic",
+  "latest_version": "1.0.0",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/Miaoyww/nons-adapter-lxmusic/releases/tag/v1.0.0",
+      "name": "v1.0.0",
+      "tag_name": "v1.0.0",
+      "created_at": "2026-12-30T14:24:41Z",
+      "description": "**Full Changelog**: https://github.com/Miaoyww/nons-adapter-lxmusic/commits/v1.0.0",
+      "prerelease": false,
+      "asset": {
+        "id": 972140615,
+        "name": "lxmusic-v1.0.0.zip",
+        "size": 879661,
+        "download_count": 36,
+        "created_at": "2026-12-30T14:25:06Z",
+        "browser_download_url": "https://github.com/Miaoyww/nons-adapter-lxmusic/releases/download/v1.0.0/lxmusic-v1.0.0.zip",
+        "cdn_url": "https://nons-dist.miaoyww.top/adapter-lxmusic-1.0.0-9bbd75c6fca58f85.zip",
+        "hash_md5": "505a91cee339ae3531b7da213d977a5c",
+        "hash_sha256": "9bbd75c6fca58f85cb51f2e641c0b83535db5a570d772d52bb43c32dbf385a56"
+      },
+      "meta": {
+        "schema_version": 1,
+        "id": "lxmusic",
+        "name": "洛雪音源",
+        "version": "1.0.0",
+        "description": "内置 20 个洛雪（LX Music）自定义源脚本的备用音源，支持网易云、QQ 音乐、酷狗、酷我、咪咕五平台的取址与搜索。",
+        "contractVersion": 3,
+        "platforms": [
+          "netease",
+          "qqmusic",
+          "kugou",
+          "kuwo",
+          "migu"
+        ],
+        "searchPlatforms": [
+          "netease",
+          "qqmusic",
+          "kugou",
+          "kuwo",
+          "migu"
+        ],
+        "permissions": {
+          "system": false,
+          "state": true,
+          "credentials": false
+        },
+        "total_download_count": 36
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": "1.0.0",
+      "tag_name": "v1.0.0",
+      "url": "https://github.com/Miaoyww/nons-adapter-lxmusic/releases/tag/v1.0.0",
+      "asset_url": "https://github.com/Miaoyww/nons-adapter-lxmusic/releases/download/v1.0.0/lxmusic-v1.0.0.zip",
+      "size": 879661,
+      "created_at": "2026-12-30T14:24:41Z"
+    }
+  ]
+}

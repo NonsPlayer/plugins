@@ -1,0 +1,102 @@
+{
+  "record": {
+    "schema_version": 1,
+    "kind": "adapter",
+    "distribution": "component",
+    "id": "qishui",
+    "repository": "https://github.com/Miaoyww/nons-adapter-qishui",
+    "branch": "main",
+    "authors": [
+      {
+        "name": "Miaoyww",
+        "link": "https://github.com/Miaoyww"
+      }
+    ],
+    "license": "MIT",
+    "related_path": ".",
+    "labels": [
+      "qishui",
+      "music",
+      "lyrics"
+    ],
+    "preview": null,
+    "introduction": {
+      "zh-CN": "introduction-zh_cn.md"
+    },
+    "deprecated": false,
+    "blocked": false
+  },
+  "release": {
+    "schema_version": 1,
+    "id": "qishui",
+    "latest_version": "1.0.0",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/Miaoyww/nons-adapter-qishui/releases/tag/v1.0.0",
+        "name": "v1.0.0",
+        "tag_name": "v1.0.0",
+        "created_at": "2026-12-31T08:21:35Z",
+        "description": "# Changelog\n\n## v1.0.0 — 2026-12-31\n\n首个公开版本。\n\n### 新增\n\n- 汽水音乐（`qishui`）QuickJS 适配器，契约版本 3：\n  - 公开搜索：曲目、歌单、艺人、专辑；车机公开搜索优先，受限/失败时回退公开建议 + 公开元数据候选。\n  - 公开元数据：曲目 `read-track`，歌单/专辑/艺人详情与曲目分页，艺人专辑分页，`trackInformation`，`suggestions`。\n  - 歌词：公开逐字歌词（KRC 风格转宿主 `yrc`）与翻译透传；纯音乐占位。\n  - 公开播放解析：付费曲目返回官方试听片段并如实标注 `extent: preview`；`encrypt:false`、`free` 且覆盖全曲的未加密公开音频在 MP4 `mvhd` 时长/体积复核后返回 `extent: full`；加密、缺失加密标记或无 URL 明确报错，绝不把加密流标为 full。\n  - Cookie 导入连接、账号资料与登出（凭据只保存到宿主凭据存储）。\n  - 个人曲库：`librarySummary`、`libraryCollections`、`libraryTracks`（离线 mock 验证，未用真实账号实测）。\n- 离线沙箱测试 23 项，CI（Node 24、`npm ci --ignore-scripts` + `npm test`）与标签发布工作流。\n- 可选匿名真实网络检查脚本 `scripts/check-live.mjs`。\n",
+        "prerelease": false,
+        "asset": {
+          "id": 976849722,
+          "name": "qishui-1.0.0.zip",
+          "size": 22851,
+          "download_count": 18,
+          "created_at": "2026-12-31T08:22:17Z",
+          "browser_download_url": "https://github.com/Miaoyww/nons-adapter-qishui/releases/download/v1.0.0/qishui-1.0.0.zip",
+          "cdn_url": "https://nons-dist.miaoyww.top/adapter-qishui-1.0.0-a5debc0c462af047.zip",
+          "hash_md5": "990e56a87c361ec09a63d989e6056c6c",
+          "hash_sha256": "a5debc0c462af047d7f88d8a0647ff09e749de4546baaffa8be3a419182bdb22"
+        },
+        "meta": {
+          "schema_version": 1,
+          "id": "qishui",
+          "name": "汽水音乐",
+          "version": "1.0.0",
+          "description": "汽水音乐公开检索、歌单/专辑/艺人浏览、逐字歌词与官方分享页音频解析（付费曲目仅公开试听，免费曲目可完整播放）；Cookie 导入登录后可读取个人曲库。完整加密流受宿主能力限制不可播放。",
+          "contractVersion": 3,
+          "platforms": [
+            "qishui"
+          ],
+          "searchPlatforms": [],
+          "permissions": {
+            "system": false,
+            "state": false,
+            "credentials": true
+          },
+          "total_download_count": 18
+        }
+      }
+    ],
+    "history": [
+      {
+        "version": "1.0.0",
+        "tag_name": "v1.0.0",
+        "url": "https://github.com/Miaoyww/nons-adapter-qishui/releases/tag/v1.0.0",
+        "asset_url": "https://github.com/Miaoyww/nons-adapter-qishui/releases/download/v1.0.0/qishui-1.0.0.zip",
+        "size": 22851,
+        "created_at": "2026-12-31T08:21:35Z"
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "id": "qishui",
+    "name": "汽水音乐",
+    "version": "1.0.0",
+    "description": "汽水音乐公开检索、歌单/专辑/艺人浏览、逐字歌词与官方分享页音频解析（付费曲目仅公开试听，免费曲目可完整播放）；Cookie 导入登录后可读取个人曲库。完整加密流受宿主能力限制不可播放。",
+    "contractVersion": 3,
+    "platforms": [
+      "qishui"
+    ],
+    "searchPlatforms": [],
+    "permissions": {
+      "system": false,
+      "state": false,
+      "credentials": true
+    },
+    "total_download_count": 18
+  }
+}

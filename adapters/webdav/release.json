@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "webdav",
+  "latest_version": "0.1.0",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/Miaoyww/nons-adapter-webdav/releases/tag/v0.1.0",
+      "name": "v0.1.0",
+      "tag_name": "v0.1.0",
+      "created_at": "2026-12-29T06:57:55Z",
+      "description": "## 新功能\n\n- 支持通过 WebDAV 连接 NAS、Nextcloud、rclone、OpenList / AList 等音乐目录。\n- 作为媒体库提供歌曲、专辑、艺术家浏览、搜索与分页。\n- 按 Range 读取音频标签与时长，读取文件夹封面，并直连播放原始音频。\n- 凭据由 Nons 账号管理器保存，跨源重定向不会携带认证头。\n\n## 安装\n\n下载 `webdav-0.1.0.zip`，在 Nons 桌面端适配器安装页导入。",
+      "prerelease": false,
+      "asset": {
+        "id": 963410647,
+        "name": "webdav-0.1.0.zip",
+        "size": 424892,
+        "download_count": 41,
+        "created_at": "2026-12-29T06:58:10Z",
+        "browser_download_url": "https://github.com/Miaoyww/nons-adapter-webdav/releases/download/v0.1.0/webdav-0.1.0.zip",
+        "cdn_url": "https://nons-dist.miaoyww.top/adapter-webdav-0.1.0-1b2e02c6023469d8.zip",
+        "hash_md5": "b1350288d1c76d6c1c989c9de657a230",
+        "hash_sha256": "1b2e02c6023469d83dec753cb24d7fa8b3b650478b5870bcd83b04234554561e"
+      },
+      "meta": {
+        "schema_version": 1,
+        "id": "webdav",
+        "name": "WebDAV",
+        "version": "0.1.0",
+        "description": "连接 NAS、Nextcloud、rclone、OpenList / AList 等 WebDAV 服务器，将音乐文件夹作为媒体库。",
+        "contractVersion": 3,
+        "platforms": [
+          "webdav"
+        ],
+        "searchPlatforms": [],
+        "permissions": {
+          "system": false,
+          "state": false,
+          "credentials": true
+        },
+        "total_download_count": 41
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "tag_name": "v0.1.0",
+      "url": "https://github.com/Miaoyww/nons-adapter-webdav/releases/tag/v0.1.0",
+      "asset_url": "https://github.com/Miaoyww/nons-adapter-webdav/releases/download/v0.1.0/webdav-0.1.0.zip",
+      "size": 424892,
+      "created_at": "2026-12-29T06:57:55Z"
+    }
+  ]
+}

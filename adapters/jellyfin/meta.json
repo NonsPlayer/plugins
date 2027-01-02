@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "jellyfin",
+  "name": "Jellyfin",
+  "version": "0.2.0",
+  "description": "连接 Jellyfin 媒体服务器，浏览媒体库、搜索并播放原始音频文件。",
+  "contractVersion": 3,
+  "platforms": [
+    "jellyfin"
+  ],
+  "searchPlatforms": [],
+  "permissions": {
+    "system": true,
+    "state": false,
+    "credentials": true
+  },
+  "total_download_count": 91
+}

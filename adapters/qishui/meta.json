@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "qishui",
+  "name": "汽水音乐",
+  "version": "1.0.0",
+  "description": "汽水音乐公开检索、歌单/专辑/艺人浏览、逐字歌词与官方分享页音频解析（付费曲目仅公开试听，免费曲目可完整播放）；Cookie 导入登录后可读取个人曲库。完整加密流受宿主能力限制不可播放。",
+  "contractVersion": 3,
+  "platforms": [
+    "qishui"
+  ],
+  "searchPlatforms": [],
+  "permissions": {
+    "system": false,
+    "state": false,
+    "credentials": true
+  },
+  "total_download_count": 18
+}

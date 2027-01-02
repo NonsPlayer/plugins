@@ -1,0 +1,110 @@
+{
+  "record": {
+    "schema_version": 1,
+    "kind": "adapter",
+    "distribution": "component",
+    "id": "jellyfin",
+    "repository": "https://github.com/Miaoyww/nons-adapter-jellyfin",
+    "branch": "main",
+    "authors": [
+      {
+        "name": "Miaoyww",
+        "link": "https://github.com/Miaoyww"
+      }
+    ],
+    "license": "MIT",
+    "related_path": ".",
+    "labels": [
+      "jellyfin",
+      "nas",
+      "music"
+    ],
+    "preview": null,
+    "introduction": {
+      "zh-CN": "introduction-zh_cn.md"
+    },
+    "deprecated": false,
+    "blocked": false
+  },
+  "release": {
+    "schema_version": 1,
+    "id": "jellyfin",
+    "latest_version": "0.2.0",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/Miaoyww/nons-adapter-jellyfin/releases/tag/v0.2.0",
+        "name": "v0.2.0",
+        "tag_name": "v0.2.0",
+        "created_at": "2026-12-29T06:46:04Z",
+        "description": "**Full Changelog**: https://github.com/Miaoyww/nons-adapter-jellyfin/compare/v0.1.0...v0.2.0",
+        "prerelease": false,
+        "asset": {
+          "id": 963385754,
+          "name": "jellyfin-v0.2.0.zip",
+          "size": 199537,
+          "download_count": 50,
+          "created_at": "2026-12-29T06:51:52Z",
+          "browser_download_url": "https://github.com/Miaoyww/nons-adapter-jellyfin/releases/download/v0.2.0/jellyfin-v0.2.0.zip",
+          "cdn_url": "https://nons-dist.miaoyww.top/adapter-jellyfin-0.2.0-3c600b7e4068b295.zip",
+          "hash_md5": "4cccad06df0d76e6ae165e6cfbaa6faa",
+          "hash_sha256": "3c600b7e4068b295bafd194d034210813abcb700c6ed548836a5266cd44b437b"
+        },
+        "meta": {
+          "schema_version": 1,
+          "id": "jellyfin",
+          "name": "Jellyfin",
+          "version": "0.2.0",
+          "description": "连接 Jellyfin 媒体服务器，浏览媒体库、搜索并播放原始音频文件。",
+          "contractVersion": 3,
+          "platforms": [
+            "jellyfin"
+          ],
+          "searchPlatforms": [],
+          "permissions": {
+            "system": true,
+            "state": false,
+            "credentials": true
+          },
+          "total_download_count": 91
+        }
+      }
+    ],
+    "history": [
+      {
+        "version": "0.2.0",
+        "tag_name": "v0.2.0",
+        "url": "https://github.com/Miaoyww/nons-adapter-jellyfin/releases/tag/v0.2.0",
+        "asset_url": "https://github.com/Miaoyww/nons-adapter-jellyfin/releases/download/v0.2.0/jellyfin-v0.2.0.zip",
+        "size": 199537,
+        "created_at": "2026-12-29T06:46:04Z"
+      },
+      {
+        "version": "0.1.0",
+        "tag_name": "v0.1.0",
+        "url": "https://github.com/Miaoyww/nons-adapter-jellyfin/releases/tag/v0.1.0",
+        "asset_url": "https://github.com/Miaoyww/nons-adapter-jellyfin/releases/download/v0.1.0/jellyfin-emby-v0.1.0.zip",
+        "size": 201530,
+        "created_at": "2026-12-24T07:12:25Z"
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "version": "0.2.0",
+    "description": "连接 Jellyfin 媒体服务器，浏览媒体库、搜索并播放原始音频文件。",
+    "contractVersion": 3,
+    "platforms": [
+      "jellyfin"
+    ],
+    "searchPlatforms": [],
+    "permissions": {
+      "system": true,
+      "state": false,
+      "credentials": true
+    },
+    "total_download_count": 91
+  }
+}

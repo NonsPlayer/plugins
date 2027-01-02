@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "lyric-island",
+  "latest_version": "1.0.0",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/Ethanguoy/lyric-island/releases/tag/v1.0.0",
+      "name": "lyric-island 1.0.0",
+      "tag_name": "v1.0.0",
+      "created_at": "2026-12-22T09:16:59Z",
+      "description": "## 歌词灵动岛 & 任务栏歌词 1.0.0\r\n\r\nNonsPlayer 首版：毛玻璃歌词胶囊，支持任务栏嵌入与桌面悬浮两种模式。\r\n\r\n### 功能\r\n- 毛玻璃胶囊（透明窗口 + CSS 背景模糊），支持逐字高亮、翻译 / 歌手副行、超长歌词循环滚动\r\n- 任务栏模式：嵌入 Windows 任务栏左 / 中 / 右 / 自定义位置，并通过隐藏助手在点击任务栏后自动重新置顶\r\n- 灵动岛模式：自由拖动，靠近边缘 / 四角时水滴形变并回弹吸附，吸附位置会被记住\r\n- 胶囊内上一首 / 播放暂停 / 下一首按钮，点击不误触拖动\r\n- 可调宽度（默认 350px）、字号（默认 15px）、封面、翻译、鼠标穿透、显示开关\r\n\r\n### 安装\r\n下载 lyric-island-1.0.0.zip，在 Nons 设置 → 插件 → 安装 中选择该 ZIP，启用并确认权限。\r\n\r\n### 权限\r\nplayer:read、player:control、storage、ui、window:manage、process:spawn（仅任务栏置顶助手使用）。\r\n\r\n### 兼容性\r\n- 需要 Nons 插件 API 3.0.0 / UI API 3.0.0（Nons 1.13 及更新版本）\r\n- 仅支持 Windows（任务栏与置顶助手）\r\n- 独立社区插件，与 NonsPlayer 项目无隶属或官方背书关系\r\n- 许可证：AGPL-3.0-only；部分歌词解析代码改编自 NonsPlayer（GPL-3.0），见仓库 NOTICE.md\r\n\r\n### 1.0.0 补充\r\nZIP 内 \u0007ssets/ 附带 NOTICE.md、LICENSE.txt 与 LICENSE-GPL-3.0.txt，方便分发时保留第三方许可声明。\r\n",
+      "prerelease": false,
+      "asset": {
+        "id": 920679454,
+        "name": "lyric-island-1.0.0.zip",
+        "size": 63123,
+        "download_count": 1,
+        "created_at": "2026-12-22T09:19:31Z",
+        "browser_download_url": "https://github.com/Ethanguoy/lyric-island/releases/download/v1.0.0/lyric-island-1.0.0.zip",
+        "cdn_url": "https://nons-dist.miaoyww.top/plugin-lyric-island-1.0.0-97d1e0612d033413.zip",
+        "hash_md5": "211ed33be6ad7ab200780f7de33c50e9",
+        "hash_sha256": "97d1e0612d0334134e9b8d43ac8b856169fb1c0ebd27a231016b40767191439e"
+      },
+      "meta": {
+        "schema_version": 1,
+        "id": "lyric-island",
+        "name": "歌词灵动岛 & 任务栏歌词",
+        "version": "1.0.0",
+        "description": "毛玻璃质感的歌词灵动岛：可吸附屏幕边缘并带水滴回弹，也可嵌入 Windows 任务栏显示同步歌词；支持逐字高亮、翻译、长歌词滚动、上一首/播放暂停/下一首控制与鼠标穿透。",
+        "permissions": [
+          "player:read",
+          "player:control",
+          "storage",
+          "ui",
+          "window:manage",
+          "process:spawn"
+        ],
+        "httpHosts": null,
+        "fileRoots": null,
+        "engines": {
+          "app": "^1.0.0",
+          "pluginApi": "^3.0.0",
+          "uiApi": "^3.0.0"
+        },
+        "backend": null,
+        "frontend": "ui.mjs",
+        "total_download_count": 1
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": "1.0.0",
+      "tag_name": "v1.0.0",
+      "url": "https://github.com/Ethanguoy/lyric-island/releases/tag/v1.0.0",
+      "asset_url": "https://github.com/Ethanguoy/lyric-island/releases/download/v1.0.0/lyric-island-1.0.0.zip",
+      "size": 63123,
+      "created_at": "2026-12-22T09:16:59Z"
+    }
+  ]
+}

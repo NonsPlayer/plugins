@@ -1,0 +1,102 @@
+{
+  "record": {
+    "schema_version": 1,
+    "kind": "adapter",
+    "distribution": "component",
+    "id": "kugou",
+    "repository": "https://github.com/Miaoyww/nons-adapter-kugou",
+    "branch": "main",
+    "authors": [
+      {
+        "name": "Miaoyww",
+        "link": "https://github.com/Miaoyww"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "related_path": ".",
+    "labels": [
+      "kugou",
+      "music",
+      "lyrics"
+    ],
+    "preview": null,
+    "introduction": {
+      "zh-CN": "introduction-zh_cn.md"
+    },
+    "deprecated": false,
+    "blocked": false
+  },
+  "release": {
+    "schema_version": 1,
+    "id": "kugou",
+    "latest_version": "1.0.0",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/Miaoyww/nons-adapter-kugou/releases/tag/v1.0.0",
+        "name": "v1.0.0",
+        "tag_name": "v1.0.0",
+        "created_at": "2026-12-31T08:31:43Z",
+        "description": "Nons 酷狗音乐适配器 v1.0.0（QuickJS / TypeScript）。\n\n- 搜索：歌曲、专辑、艺人、歌单 + 搜索建议\n- 浏览：曲目、专辑及曲目、艺人及专辑/歌曲、歌单及曲目、曲目信息\n- 歌词：官方 LRC（music.get-lyrics）\n- 播放解析：standard / higher / exhigh / lossless / hires；真实字节校验（MP3 码率、FLAC 16/24 bit）；allowDowngrade 语义与静默降级拒绝\n- 账号：Cookie 导入连接表单、个人曲库（歌单摘要/列表）、收藏与歌单写入（离线测试，未真实账号验证）\n\n资产 kugou-1.0.0.zip 根目录包含 manifest.json、adapter.js、License（GPL-3.0-only）。详见 README。",
+        "prerelease": false,
+        "asset": {
+          "id": 976892221,
+          "name": "kugou-1.0.0.zip",
+          "size": 45165,
+          "download_count": 19,
+          "created_at": "2026-12-31T08:32:17Z",
+          "browser_download_url": "https://github.com/Miaoyww/nons-adapter-kugou/releases/download/v1.0.0/kugou-1.0.0.zip",
+          "cdn_url": "https://nons-dist.miaoyww.top/adapter-kugou-1.0.0-08712efdaffef3f4.zip",
+          "hash_md5": "be96cac334a795d0a868d5bc6346347f",
+          "hash_sha256": "08712efdaffef3f4f35a5d9c54a4f57feefa0cf5748cef1d55df24822c079f57"
+        },
+        "meta": {
+          "schema_version": 1,
+          "id": "kugou",
+          "name": "酷狗音乐",
+          "version": "1.0.0",
+          "description": "酷狗音乐在线适配器：支持歌曲、专辑、艺人、歌单的搜索与详情浏览，提供歌词、按宿主音质档位解析并校验的明文播放直链，以及 Cookie 导入登录、个人歌单与收藏管理。",
+          "contractVersion": 3,
+          "platforms": [
+            "kugou"
+          ],
+          "searchPlatforms": [],
+          "permissions": {
+            "system": false,
+            "state": true,
+            "credentials": true
+          },
+          "total_download_count": 19
+        }
+      }
+    ],
+    "history": [
+      {
+        "version": "1.0.0",
+        "tag_name": "v1.0.0",
+        "url": "https://github.com/Miaoyww/nons-adapter-kugou/releases/tag/v1.0.0",
+        "asset_url": "https://github.com/Miaoyww/nons-adapter-kugou/releases/download/v1.0.0/kugou-1.0.0.zip",
+        "size": 45165,
+        "created_at": "2026-12-31T08:31:43Z"
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "id": "kugou",
+    "name": "酷狗音乐",
+    "version": "1.0.0",
+    "description": "酷狗音乐在线适配器：支持歌曲、专辑、艺人、歌单的搜索与详情浏览，提供歌词、按宿主音质档位解析并校验的明文播放直链，以及 Cookie 导入登录、个人歌单与收藏管理。",
+    "contractVersion": 3,
+    "platforms": [
+      "kugou"
+    ],
+    "searchPlatforms": [],
+    "permissions": {
+      "system": false,
+      "state": true,
+      "credentials": true
+    },
+    "total_download_count": 19
+  }
+}

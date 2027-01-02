@@ -1,0 +1,102 @@
+{
+  "record": {
+    "schema_version": 1,
+    "kind": "adapter",
+    "distribution": "component",
+    "id": "kuwo",
+    "repository": "https://github.com/Miaoyww/nons-adapter-kuwo",
+    "branch": "main",
+    "authors": [
+      {
+        "name": "Miaoyww",
+        "link": "https://github.com/Miaoyww"
+      }
+    ],
+    "license": "MIT",
+    "related_path": ".",
+    "labels": [
+      "kuwo",
+      "music",
+      "lyrics"
+    ],
+    "preview": null,
+    "introduction": {
+      "zh-CN": "introduction-zh_cn.md"
+    },
+    "deprecated": false,
+    "blocked": false
+  },
+  "release": {
+    "schema_version": 1,
+    "id": "kuwo",
+    "latest_version": "1.0.0",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/Miaoyww/nons-adapter-kuwo/releases/tag/v1.0.0",
+        "name": "v1.0.0",
+        "tag_name": "v1.0.0",
+        "created_at": "2026-12-31T08:30:37Z",
+        "description": "酷我音乐（kuwo）匿名适配器 v1.0.0：搜索/浏览/推荐/歌词/完整明文播放资源解析。离线测试与 manifest 校验见 Actions 运行记录。",
+        "prerelease": false,
+        "asset": {
+          "id": 976886818,
+          "name": "kuwo-1.0.0.zip",
+          "size": 71376,
+          "download_count": 21,
+          "created_at": "2026-12-31T08:31:04Z",
+          "browser_download_url": "https://github.com/Miaoyww/nons-adapter-kuwo/releases/download/v1.0.0/kuwo-1.0.0.zip",
+          "cdn_url": "https://nons-dist.miaoyww.top/adapter-kuwo-1.0.0-7923bf687c42d4c0.zip",
+          "hash_md5": "f4ae4943b844380ecc599eadaa47456e",
+          "hash_sha256": "7923bf687c42d4c001a688c8122fc95b230c45a67c733ef29235e5d7cbf42c7c"
+        },
+        "meta": {
+          "schema_version": 1,
+          "id": "kuwo",
+          "name": "酷我音乐",
+          "version": "1.0.0",
+          "description": "酷我音乐匿名公开接口适配器：支持歌曲、专辑、艺人、歌单搜索与浏览，歌单分类、热门歌单与飙升榜推荐，歌词，以及按标准/较高/极高/无损/Hi-Res 请求并校验的完整明文播放资源。不包含账号登录、个人曲库与收藏写入。",
+          "contractVersion": 3,
+          "platforms": [
+            "kuwo"
+          ],
+          "searchPlatforms": [],
+          "permissions": {
+            "system": false,
+            "state": false,
+            "credentials": false
+          },
+          "total_download_count": 21
+        }
+      }
+    ],
+    "history": [
+      {
+        "version": "1.0.0",
+        "tag_name": "v1.0.0",
+        "url": "https://github.com/Miaoyww/nons-adapter-kuwo/releases/tag/v1.0.0",
+        "asset_url": "https://github.com/Miaoyww/nons-adapter-kuwo/releases/download/v1.0.0/kuwo-1.0.0.zip",
+        "size": 71376,
+        "created_at": "2026-12-31T08:30:37Z"
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "id": "kuwo",
+    "name": "酷我音乐",
+    "version": "1.0.0",
+    "description": "酷我音乐匿名公开接口适配器：支持歌曲、专辑、艺人、歌单搜索与浏览，歌单分类、热门歌单与飙升榜推荐，歌词，以及按标准/较高/极高/无损/Hi-Res 请求并校验的完整明文播放资源。不包含账号登录、个人曲库与收藏写入。",
+    "contractVersion": 3,
+    "platforms": [
+      "kuwo"
+    ],
+    "searchPlatforms": [],
+    "permissions": {
+      "system": false,
+      "state": false,
+      "credentials": false
+    },
+    "total_download_count": 21
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "lastfm",
+  "latest_version": "1.0.1",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/Miaoyww/nons-plugin-lastfm/releases/tag/v1.0.1",
+      "name": "v1.0.1",
+      "tag_name": "v1.0.1",
+      "created_at": "2026-12-31T05:22:56Z",
+      "description": "**Full Changelog**: https://github.com/Miaoyww/nons-plugin-lastfm/compare/v1.0.0...v1.0.1",
+      "prerelease": false,
+      "asset": {
+        "id": 976156448,
+        "name": "lastfm-1.0.1.zip",
+        "size": 81640,
+        "download_count": 23,
+        "created_at": "2026-12-31T05:27:42Z",
+        "browser_download_url": "https://github.com/Miaoyww/nons-plugin-lastfm/releases/download/v1.0.1/lastfm-1.0.1.zip",
+        "cdn_url": "https://nons-dist.miaoyww.top/plugin-lastfm-1.0.1-96201afdbb95e007.zip",
+        "hash_md5": "1e9d8da8e33bda75d4c9034a7c98c97f",
+        "hash_sha256": "96201afdbb95e007daf6813caf1ee2e523b8beeb88555db25541e1a6f01c8411"
+      },
+      "meta": {
+        "schema_version": 1,
+        "id": "lastfm",
+        "name": "Last.fm",
+        "version": "1.0.1",
+        "description": "将当前播放和符合条件的收听进度同步到 Last.fm。",
+        "permissions": [
+          "ui",
+          "config",
+          "player:read",
+          "secrets",
+          "storage"
+        ],
+        "fileRoots": null,
+        "ipcChannels": null,
+        "processPrograms": null,
+        "engines": {
+          "app": "^2.0.0",
+          "pluginApi": "^3.2.0",
+          "uiApi": "^3.2.0"
+        },
+        "backend": "backend.wasm",
+        "frontend": "ui.mjs",
+        "total_download_count": 62
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": "1.0.1",
+      "tag_name": "v1.0.1",
+      "url": "https://github.com/Miaoyww/nons-plugin-lastfm/releases/tag/v1.0.1",
+      "asset_url": "https://github.com/Miaoyww/nons-plugin-lastfm/releases/download/v1.0.1/lastfm-1.0.1.zip",
+      "size": 81640,
+      "created_at": "2026-12-31T05:22:56Z"
+    },
+    {
+      "version": "1.0.0",
+      "tag_name": "v1.0.0",
+      "url": "https://github.com/Miaoyww/nons-plugin-lastfm/releases/tag/v1.0.0",
+      "asset_url": "https://github.com/Miaoyww/nons-plugin-lastfm/releases/download/v1.0.0/lastfm-1.0.0.zip",
+      "size": 81634,
+      "created_at": "2026-12-28T06:16:41Z"
+    }
+  ]
+}

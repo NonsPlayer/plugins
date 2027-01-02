@@ -1,0 +1,7 @@
+{
+  "id": "jellyfin",
+  "kind": "adapter",
+  "ok": true,
+  "checked_at": "2027-01-02T10:49:11.596Z",
+  "latest_version": "0.2.0"
+}

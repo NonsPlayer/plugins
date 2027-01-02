@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "adapter",
+  "distribution": "component",
+  "id": "applemusic",
+  "repository": "https://github.com/Miaoyww/nons-adapter-applemusic",
+  "branch": "main",
+  "authors": [
+    {
+      "name": "Miaoyww",
+      "link": "https://github.com/Miaoyww"
+    }
+  ],
+  "license": "GPL-3.0-only",
+  "related_path": ".",
+  "labels": [
+    "applemusic",
+    "music"
+  ],
+  "preview": null,
+  "introduction": {
+    "zh-CN": "introduction-zh_cn.md"
+  },
+  "deprecated": false,
+  "blocked": false
+}

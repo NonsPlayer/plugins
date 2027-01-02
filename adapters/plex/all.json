@@ -1,0 +1,102 @@
+{
+  "record": {
+    "schema_version": 1,
+    "kind": "adapter",
+    "distribution": "component",
+    "id": "plex",
+    "repository": "https://github.com/Miaoyww/nons-adapter-plex",
+    "branch": "main",
+    "authors": [
+      {
+        "name": "Miaoyww",
+        "link": "https://github.com/Miaoyww"
+      }
+    ],
+    "license": "MIT",
+    "related_path": ".",
+    "labels": [
+      "plex",
+      "nas",
+      "music"
+    ],
+    "preview": null,
+    "introduction": {
+      "zh-CN": "introduction-zh_cn.md"
+    },
+    "deprecated": false,
+    "blocked": false
+  },
+  "release": {
+    "schema_version": 1,
+    "id": "plex",
+    "latest_version": "0.1.0",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/Miaoyww/nons-adapter-plex/releases/tag/v0.1.0",
+        "name": "Plex 适配器 v0.1.0",
+        "tag_name": "v0.1.0",
+        "created_at": "2026-12-29T06:57:24Z",
+        "description": "首次发布 Plex Media Server 适配器。\n\n- 使用服务器地址与 X-Plex-Token 连接，可选择音乐库\n- 搜索并浏览歌曲、专辑、艺人、歌单与喜欢曲目\n- 管理 Plex 音频歌单及歌单曲目\n- 原始音频播放、认证封面解析与播放上报",
+        "prerelease": false,
+        "asset": {
+          "id": 963426670,
+          "name": "plex-v0.1.0.zip",
+          "size": 213052,
+          "download_count": 37,
+          "created_at": "2026-12-29T07:01:58Z",
+          "browser_download_url": "https://github.com/Miaoyww/nons-adapter-plex/releases/download/v0.1.0/plex-v0.1.0.zip",
+          "cdn_url": "https://nons-dist.miaoyww.top/adapter-plex-0.1.0-f9121a5241d46441.zip",
+          "hash_md5": "82050ce5dbec7b3e6d055d560a7c8865",
+          "hash_sha256": "f9121a5241d46441da39d44b8d4c3ecb79b174907bfafad0965c734ff75c8743"
+        },
+        "meta": {
+          "schema_version": 1,
+          "id": "plex",
+          "name": "Plex",
+          "version": "0.1.0",
+          "description": "连接 Plex Media Server，浏览音乐资料库、搜索并播放原始音频。",
+          "contractVersion": 3,
+          "platforms": [
+            "plex"
+          ],
+          "searchPlatforms": [],
+          "permissions": {
+            "system": true,
+            "state": false,
+            "credentials": true
+          },
+          "total_download_count": 37
+        }
+      }
+    ],
+    "history": [
+      {
+        "version": "0.1.0",
+        "tag_name": "v0.1.0",
+        "url": "https://github.com/Miaoyww/nons-adapter-plex/releases/tag/v0.1.0",
+        "asset_url": "https://github.com/Miaoyww/nons-adapter-plex/releases/download/v0.1.0/plex-v0.1.0.zip",
+        "size": 213052,
+        "created_at": "2026-12-29T06:57:24Z"
+      }
+    ]
+  },
+  "meta": {
+    "schema_version": 1,
+    "id": "plex",
+    "name": "Plex",
+    "version": "0.1.0",
+    "description": "连接 Plex Media Server，浏览音乐资料库、搜索并播放原始音频。",
+    "contractVersion": 3,
+    "platforms": [
+      "plex"
+    ],
+    "searchPlatforms": [],
+    "permissions": {
+      "system": true,
+      "state": false,
+      "credentials": true
+    },
+    "total_download_count": 37
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "youtubemusic",
+  "latest_version": "1.0.0",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/Miaoyww/nons-adapter-youtubemusic/releases/tag/v1.0.0",
+      "name": "v1.0.0",
+      "tag_name": "v1.0.0",
+      "created_at": "2026-12-31T08:20:23Z",
+      "description": "YouTube Music adapter v1.0.0 for NonsPlayer (QuickJS).\n\n- Anonymous InnerTube WEB_REMIX catalog: search (songs/videos/albums/artists/playlists), read-track, album/playlist/artist detail and tracks, artistAlbums, artistTracks, trackInformation, suggestions, continuation pagination.\n- Official lyrics via next/browse (plain text returned as LRC without timestamps).\n- Playback resolution through official InnerTube player: IOS client returns plain googlevideo audio URLs (itag 139/140/249/250/251); signatureCipher-only/foreign/expired URLs are never returned. Quality: standard/higher (no lossless/hires); allowDowngrade respected.\n- 29 offline tests; optional live smoke 15/15 passed on 2026-12-31 via a local HTTP proxy.\n- Limitations: anonymous only (no account/library/write/recommendation capabilities), no lossless, lyrics without timestamps, >100-track playlist continuation not live-verified, not run inside the Nons Rust QuickJS host in this environment.\n\nAssets: youtubemusic-1.0.0.zip (root contains manifest.json, adapter.js, License) and SHA256SUMS.txt. See README.md and CHANGELOG.md.",
+      "prerelease": false,
+      "asset": {
+        "id": 976843241,
+        "name": "youtubemusic-1.0.0.zip",
+        "size": 18801,
+        "download_count": 16,
+        "created_at": "2026-12-31T08:20:45Z",
+        "browser_download_url": "https://github.com/Miaoyww/nons-adapter-youtubemusic/releases/download/v1.0.0/youtubemusic-1.0.0.zip",
+        "cdn_url": "https://nons-dist.miaoyww.top/adapter-youtubemusic-1.0.0-4e147c57a7b6f847.zip",
+        "hash_md5": "8f0a2c3e079b8539754b27b5c8a414f7",
+        "hash_sha256": "4e147c57a7b6f847877ab1b62300e93cfc1edbf76492d68830a96df0b9420c17"
+      },
+      "meta": {
+        "schema_version": 1,
+        "id": "youtubemusic",
+        "name": "YouTube Music",
+        "version": "1.0.0",
+        "description": "匿名读取 YouTube Music 的歌曲、视频、专辑、艺人、歌单与歌词，并通过官方 InnerTube 客户端解析明文音频直链（不含无损音质）。",
+        "contractVersion": 3,
+        "platforms": [
+          "youtubemusic"
+        ],
+        "searchPlatforms": [],
+        "permissions": {
+          "system": false,
+          "state": false,
+          "credentials": false
+        },
+        "total_download_count": 16
+      }
+    }
+  ],
+  "history": [
+    {
+      "version": "1.0.0",
+      "tag_name": "v1.0.0",
+      "url": "https://github.com/Miaoyww/nons-adapter-youtubemusic/releases/tag/v1.0.0",
+      "asset_url": "https://github.com/Miaoyww/nons-adapter-youtubemusic/releases/download/v1.0.0/youtubemusic-1.0.0.zip",
+      "size": 18801,
+      "created_at": "2026-12-31T08:20:23Z"
+    }
+  ]
+}

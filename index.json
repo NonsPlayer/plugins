@@ -1,0 +1,988 @@
+{
+  "schema_version": 1,
+  "generated_at": "2027-01-02T10:49:16.502Z",
+  "plugins": [
+    {
+      "id": "custom-desktop-lyrics",
+      "kind": "plugin",
+      "name": "自定义桌面歌词",
+      "version": "2.0.0",
+      "total_download_count": 4,
+      "description": "Windows 桌面歌词插件（NonsPlayer 1.12.10+）：支持五类独立颜色、AnimeLogon 式色标与渐变方向、翻译/注音、逐字进度、启动自动显示、全局快捷键与长歌词滚动。需要开启 Nons 桌面开放 API，并授权 process:spawn。",
+      "authors": [
+        {
+          "name": "冬青-HollyLee",
+          "link": "https://github.com/DQ-HollyLee"
+        }
+      ],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/DQ-HollyLee/nons-desktop-lyrics-plugin",
+      "labels": [
+        "lyrics",
+        "desktop",
+        "windows"
+      ],
+      "preview": "https://raw.githubusercontent.com/DQ-HollyLee/nons-desktop-lyrics-plugin/main/docs/preview.png",
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/plugin-custom-desktop-lyrics-2.0.0-711ce785d9eeebf3.zip",
+        "size": 31707,
+        "sha256": "711ce785d9eeebf35fe157a8a7ac362c9764e757e4b270d5dd8cc7574d813234",
+        "md5": "8bd5f3d3d68238f4550ff776d3f48f26"
+      },
+      "release": {
+        "tag": "v2.0.0",
+        "created_at": "2026-12-14T19:26:08Z"
+      },
+      "engines": {
+        "app": "^1.12.10",
+        "pluginApi": "^3.0.0",
+        "uiApi": "^3.0.0"
+      },
+      "permissions": [
+        "ui",
+        "window:manage",
+        "storage",
+        "process:spawn"
+      ],
+      "fileRoots": []
+    },
+    {
+      "id": "discord-rpc",
+      "kind": "plugin",
+      "name": "Discord RPC",
+      "version": "1.0.1",
+      "total_download_count": 65,
+      "description": "在 Discord 个人资料上显示 NonsPlayer 当前正在播放的歌曲、歌手、封面和进度。",
+      "authors": [
+        {
+          "name": "NonsPlayer",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/NonsPlayer/discord-rpc",
+      "labels": [
+        "tool",
+        "discord"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/plugin-discord-rpc-1.0.1-a6b582d409ef4c38.zip",
+        "size": 5501,
+        "sha256": "a6b582d409ef4c38aeb6d91ea94fc57639ed80b22e4e00681a9a5e6c208c7653",
+        "md5": "c1e5f589ebfdbd5a6a321f41a9487fc4"
+      },
+      "release": {
+        "tag": "v1.0.1",
+        "created_at": "2026-12-31T05:22:53Z"
+      },
+      "engines": {
+        "app": "^2.0.0",
+        "pluginApi": "^3.2.0",
+        "uiApi": "^3.2.0"
+      },
+      "permissions": [
+        "ui",
+        "config",
+        "player:read",
+        "ipc:connect"
+      ],
+      "fileRoots": [],
+      "ipcChannels": [
+        "discord-ipc-*",
+        "app/com.discordapp.Discord/discord-ipc-*",
+        "snap.discord/discord-ipc-*",
+        ".flatpak/dev.vencord.Vesktop/xdg-run/discord-ipc-*"
+      ]
+    },
+    {
+      "id": "dont-play-that-song",
+      "kind": "plugin",
+      "name": "千万不要放那首歌",
+      "version": "2.0.3",
+      "total_download_count": 360,
+      "description": "人, 你可以播放Shed A Light(bushi)",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/Miaoyww/dont-play-that-song",
+      "labels": [
+        "play"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/plugin-dont-play-that-song-2.0.3-b42744830bd66d6f.zip",
+        "size": 4856685,
+        "sha256": "b42744830bd66d6fea21e9edbaf787ee7b1b12ec8c91315bbe3246ba525437c6",
+        "md5": "86946220aa841645d93e780a573f5c3f"
+      },
+      "release": {
+        "tag": "v2.0.3",
+        "created_at": "2026-12-31T05:22:43Z"
+      },
+      "engines": {
+        "app": "^2.0.0",
+        "pluginApi": "^3.0.0",
+        "uiApi": "^3.0.0"
+      },
+      "permissions": [
+        "player:read",
+        "ui",
+        "window:manage"
+      ],
+      "fileRoots": []
+    },
+    {
+      "id": "lastfm",
+      "kind": "plugin",
+      "name": "Last.fm",
+      "version": "1.0.1",
+      "total_download_count": 62,
+      "description": "将当前播放和符合条件的收听进度同步到 Last.fm。",
+      "authors": [
+        {
+          "name": "NonsPlayer",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/Miaoyww/nons-plugin-lastfm",
+      "labels": [
+        "lastfm",
+        "scrobble"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/plugin-lastfm-1.0.1-96201afdbb95e007.zip",
+        "size": 81640,
+        "sha256": "96201afdbb95e007daf6813caf1ee2e523b8beeb88555db25541e1a6f01c8411",
+        "md5": "1e9d8da8e33bda75d4c9034a7c98c97f"
+      },
+      "release": {
+        "tag": "v1.0.1",
+        "created_at": "2026-12-31T05:22:56Z"
+      },
+      "engines": {
+        "app": "^2.0.0",
+        "pluginApi": "^3.2.0",
+        "uiApi": "^3.2.0"
+      },
+      "permissions": [
+        "ui",
+        "config",
+        "player:read",
+        "secrets",
+        "storage"
+      ],
+      "fileRoots": []
+    },
+    {
+      "id": "lyric-island",
+      "kind": "plugin",
+      "name": "歌词灵动岛 & 任务栏歌词",
+      "version": "1.0.0",
+      "total_download_count": 1,
+      "description": "毛玻璃质感的歌词灵动岛：可吸附屏幕边缘并带水滴回弹，也可嵌入 Windows 任务栏显示同步歌词；支持逐字高亮、翻译、长歌词滚动、上一首/播放暂停/下一首控制与鼠标穿透。",
+      "authors": [
+        {
+          "name": "Ethanguoy",
+          "link": "https://github.com/Ethanguoy"
+        }
+      ],
+      "license": "AGPL-3.0-only",
+      "repository": "https://github.com/Ethanguoy/lyric-island",
+      "labels": [
+        "tool",
+        "lyrics",
+        "taskbar"
+      ],
+      "preview": "https://raw.githubusercontent.com/Ethanguoy/lyric-island/main/docs/screenshots/preview.png",
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/plugin-lyric-island-1.0.0-97d1e0612d033413.zip",
+        "size": 63123,
+        "sha256": "97d1e0612d0334134e9b8d43ac8b856169fb1c0ebd27a231016b40767191439e",
+        "md5": "211ed33be6ad7ab200780f7de33c50e9"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "created_at": "2026-12-22T09:16:59Z"
+      },
+      "engines": {
+        "app": "^1.0.0",
+        "pluginApi": "^3.0.0",
+        "uiApi": "^3.0.0"
+      },
+      "permissions": [
+        "player:read",
+        "player:control",
+        "storage",
+        "ui",
+        "window:manage",
+        "process:spawn"
+      ],
+      "fileRoots": []
+    },
+    {
+      "id": "ncm-converter",
+      "kind": "plugin",
+      "name": "NCM 格式转换",
+      "version": "2.0.3",
+      "total_download_count": 379,
+      "description": "批量将本地 NCM 恢复为 MP3 或 FLAC，保留歌曲信息，默认保存到原文件目录。",
+      "authors": [
+        {
+          "name": "NonsPlayer",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/Miaoyww/ncm-converter",
+      "labels": [
+        "tool"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/plugin-ncm-converter-2.0.3-81b0fa1f9bf5d27e.zip",
+        "size": 2840,
+        "sha256": "81b0fa1f9bf5d27e099cf503050ab6dfced9a15f1ab9e3a00184f46dd8b75427",
+        "md5": "3a230f900e93b4b3aa0d4ba06963b96e"
+      },
+      "release": {
+        "tag": "v2.0.3",
+        "created_at": "2026-12-31T05:22:47Z"
+      },
+      "engines": {
+        "app": "^2.0.0",
+        "pluginApi": "^3.0.0",
+        "uiApi": "^3.0.0"
+      },
+      "permissions": [
+        "ui",
+        "files:selected"
+      ],
+      "fileRoots": [
+        "*"
+      ]
+    },
+    {
+      "id": "netease-island",
+      "kind": "plugin",
+      "name": "灵动岛",
+      "version": "2.0.3",
+      "total_download_count": 336,
+      "description": "识别剪贴板中的网易云音乐链接，在灵动岛中查看歌曲并快速播放。",
+      "authors": [
+        {
+          "name": "NonsPlayer",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/Miaoyww/netease-island",
+      "labels": [
+        "tool",
+        "netease"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/plugin-netease-island-2.0.3-90d396b6dd5a9b77.zip",
+        "size": 411216,
+        "sha256": "90d396b6dd5a9b77b8efc2879a825cab555aa7aa8db596d1f5f389e00e0326f9",
+        "md5": "fcf788b861745b176fbd6fdc68d12d57"
+      },
+      "release": {
+        "tag": "v2.0.3",
+        "created_at": "2026-12-31T05:22:50Z"
+      },
+      "engines": {
+        "app": "^2.0.0",
+        "pluginApi": "^3.0.0",
+        "uiApi": "^3.0.0"
+      },
+      "permissions": [
+        "clipboard:read",
+        "music:metadata",
+        "player:control",
+        "ui",
+        "config"
+      ],
+      "fileRoots": []
+    }
+  ],
+  "adapters": [
+    {
+      "id": "applemusic",
+      "kind": "adapter",
+      "name": "Apple Music",
+      "version": "1.0.0",
+      "total_download_count": 17,
+      "description": "Apple Music 公开目录适配器：浏览与搜索歌曲、专辑、艺人和歌单，并播放 30–90 秒公开试听预览。完整 ALAC/Hi-Res 播放需要原生解密，不在本适配器能力内。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/Miaoyww/nons-adapter-applemusic",
+      "labels": [
+        "applemusic",
+        "music"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-applemusic-1.0.0-05b07e50ad5ae4f0.zip",
+        "size": 29782,
+        "sha256": "05b07e50ad5ae4f00cc3af0a5cf7fcf5741beef2624bf95f48ab39137f52a091",
+        "md5": "7d37918fab3605a77b4db51d1323c083"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "created_at": "2026-12-31T08:21:19Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "applemusic"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": false,
+        "state": true,
+        "credentials": false
+      }
+    },
+    {
+      "id": "bilibili",
+      "kind": "adapter",
+      "name": "哔哩哔哩",
+      "version": "1.1.0",
+      "total_download_count": 261,
+      "description": "扫码登录哔哩哔哩，搜索并播放视频音轨，可为歌曲查找和播放 MV。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-bilibili",
+      "labels": [
+        "bilibili",
+        "music"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-bilibili-1.1.0-56ef8666e717fb05.zip",
+        "size": 147078,
+        "sha256": "56ef8666e717fb054a8bba5aeedc33848a5fbd9fe3ad945c70132f616aef7c1f",
+        "md5": "572ea15970c08cdb299eb2ca68a0808b"
+      },
+      "release": {
+        "tag": "v1.1.0",
+        "created_at": "2026-12-23T09:11:31Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "bilibili"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": true,
+        "state": true,
+        "credentials": true
+      }
+    },
+    {
+      "id": "emby",
+      "kind": "adapter",
+      "name": "Emby",
+      "version": "0.2.0",
+      "total_download_count": 48,
+      "description": "连接 Emby 媒体服务器，浏览媒体库、搜索并播放原始音频文件。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-emby",
+      "labels": [
+        "emby",
+        "nas",
+        "music"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-emby-0.2.0-be18c85da93a6528.zip",
+        "size": 199614,
+        "sha256": "be18c85da93a65281d3f21b4b9f327d8b9e9c2c21a8c240d4d0e879f3c05aae2",
+        "md5": "d65be91789dcfed26aeb403fa7ac8358"
+      },
+      "release": {
+        "tag": "v0.2.0",
+        "created_at": "2026-12-29T06:46:18Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "emby"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": true,
+        "state": false,
+        "credentials": true
+      }
+    },
+    {
+      "id": "jellyfin",
+      "kind": "adapter",
+      "name": "Jellyfin",
+      "version": "0.2.0",
+      "total_download_count": 91,
+      "description": "连接 Jellyfin 媒体服务器，浏览媒体库、搜索并播放原始音频文件。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-jellyfin",
+      "labels": [
+        "jellyfin",
+        "nas",
+        "music"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-jellyfin-0.2.0-3c600b7e4068b295.zip",
+        "size": 199537,
+        "sha256": "3c600b7e4068b295bafd194d034210813abcb700c6ed548836a5266cd44b437b",
+        "md5": "4cccad06df0d76e6ae165e6cfbaa6faa"
+      },
+      "release": {
+        "tag": "v0.2.0",
+        "created_at": "2026-12-29T06:46:04Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "jellyfin"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": true,
+        "state": false,
+        "credentials": true
+      }
+    },
+    {
+      "id": "kugou",
+      "kind": "adapter",
+      "name": "酷狗音乐",
+      "version": "1.0.0",
+      "total_download_count": 19,
+      "description": "酷狗音乐在线适配器：支持歌曲、专辑、艺人、歌单的搜索与详情浏览，提供歌词、按宿主音质档位解析并校验的明文播放直链，以及 Cookie 导入登录、个人歌单与收藏管理。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/Miaoyww/nons-adapter-kugou",
+      "labels": [
+        "kugou",
+        "music",
+        "lyrics"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-kugou-1.0.0-08712efdaffef3f4.zip",
+        "size": 45165,
+        "sha256": "08712efdaffef3f4f35a5d9c54a4f57feefa0cf5748cef1d55df24822c079f57",
+        "md5": "be96cac334a795d0a868d5bc6346347f"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "created_at": "2026-12-31T08:31:43Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "kugou"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": false,
+        "state": true,
+        "credentials": true
+      }
+    },
+    {
+      "id": "kuwo",
+      "kind": "adapter",
+      "name": "酷我音乐",
+      "version": "1.0.0",
+      "total_download_count": 21,
+      "description": "酷我音乐匿名公开接口适配器：支持歌曲、专辑、艺人、歌单搜索与浏览，歌单分类、热门歌单与飙升榜推荐，歌词，以及按标准/较高/极高/无损/Hi-Res 请求并校验的完整明文播放资源。不包含账号登录、个人曲库与收藏写入。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-kuwo",
+      "labels": [
+        "kuwo",
+        "music",
+        "lyrics"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-kuwo-1.0.0-7923bf687c42d4c0.zip",
+        "size": 71376,
+        "sha256": "7923bf687c42d4c001a688c8122fc95b230c45a67c733ef29235e5d7cbf42c7c",
+        "md5": "f4ae4943b844380ecc599eadaa47456e"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "created_at": "2026-12-31T08:30:37Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "kuwo"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": false,
+        "state": false,
+        "credentials": false
+      }
+    },
+    {
+      "id": "lxmusic",
+      "kind": "adapter",
+      "name": "洛雪音源",
+      "version": "1.0.0",
+      "total_download_count": 36,
+      "description": "内置 20 个洛雪（LX Music）自定义源脚本的备用音源，支持网易云、QQ 音乐、酷狗、酷我、咪咕五平台的取址与搜索。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-lxmusic",
+      "labels": [
+        "lxmusic",
+        "music",
+        "search"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-lxmusic-1.0.0-9bbd75c6fca58f85.zip",
+        "size": 879661,
+        "sha256": "9bbd75c6fca58f85cb51f2e641c0b83535db5a570d772d52bb43c32dbf385a56",
+        "md5": "505a91cee339ae3531b7da213d977a5c"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "created_at": "2026-12-30T14:24:41Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "netease",
+        "qqmusic",
+        "kugou",
+        "kuwo",
+        "migu"
+      ],
+      "searchPlatforms": [
+        "netease",
+        "qqmusic",
+        "kugou",
+        "kuwo",
+        "migu"
+      ],
+      "permissions": {
+        "system": false,
+        "state": true,
+        "credentials": false
+      }
+    },
+    {
+      "id": "netease",
+      "kind": "adapter",
+      "name": "网易云音乐",
+      "version": "2.1.1",
+      "total_download_count": 321,
+      "description": "随宿主编译链接的原生 Rust 适配器库，需要重新构建应用，不支持运行时安装。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-netease",
+      "labels": [],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "release": {
+        "tag": "v2.1.1",
+        "created_at": "2026-12-24T08:01:03Z"
+      },
+      "distribution": "source",
+      "installable": false,
+      "artifact": null,
+      "sourceArtifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-netease-2.1.1-2b0601c1a7a668fd.zip",
+        "size": 316019,
+        "sha256": "2b0601c1a7a668fde1c83a1e054093e3f45440641a050387a096e85c9d990e77",
+        "md5": "036d2ad237a3b763ee7c8e0bb4240aca"
+      }
+    },
+    {
+      "id": "plex",
+      "kind": "adapter",
+      "name": "Plex",
+      "version": "0.1.0",
+      "total_download_count": 37,
+      "description": "连接 Plex Media Server，浏览音乐资料库、搜索并播放原始音频。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-plex",
+      "labels": [
+        "plex",
+        "nas",
+        "music"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-plex-0.1.0-f9121a5241d46441.zip",
+        "size": 213052,
+        "sha256": "f9121a5241d46441da39d44b8d4c3ecb79b174907bfafad0965c734ff75c8743",
+        "md5": "82050ce5dbec7b3e6d055d560a7c8865"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "created_at": "2026-12-29T06:57:24Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "plex"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": true,
+        "state": false,
+        "credentials": true
+      }
+    },
+    {
+      "id": "qishui",
+      "kind": "adapter",
+      "name": "汽水音乐",
+      "version": "1.0.0",
+      "total_download_count": 18,
+      "description": "汽水音乐公开检索、歌单/专辑/艺人浏览、逐字歌词与官方分享页音频解析（付费曲目仅公开试听，免费曲目可完整播放）；Cookie 导入登录后可读取个人曲库。完整加密流受宿主能力限制不可播放。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-qishui",
+      "labels": [
+        "qishui",
+        "music",
+        "lyrics"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-qishui-1.0.0-a5debc0c462af047.zip",
+        "size": 22851,
+        "sha256": "a5debc0c462af047d7f88d8a0647ff09e749de4546baaffa8be3a419182bdb22",
+        "md5": "990e56a87c361ec09a63d989e6056c6c"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "created_at": "2026-12-31T08:21:35Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "qishui"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": false,
+        "state": false,
+        "credentials": true
+      }
+    },
+    {
+      "id": "qqmusic",
+      "kind": "adapter",
+      "name": "QQ 音乐",
+      "version": "1.2.0",
+      "total_download_count": 451,
+      "description": null,
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-qqmusic",
+      "labels": [],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-qqmusic-1.2.0-c66b01c6ebc8ab34.zip",
+        "size": 356989,
+        "sha256": "c66b01c6ebc8ab3475c87d15a9d8e0cf8b6f58bf77de3ccfc098905597712531",
+        "md5": "4a5796a23855ee0ccf4b7575e90296a7"
+      },
+      "release": {
+        "tag": "v1.2.0",
+        "created_at": "2026-12-28T08:43:42Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "qqmusic"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": true,
+        "state": true,
+        "credentials": true
+      }
+    },
+    {
+      "id": "subsonic",
+      "kind": "adapter",
+      "name": "Subsonic",
+      "version": "0.3.0",
+      "total_download_count": 90,
+      "description": "连接 Subsonic、Navidrome、OpenSubsonic、Airsonic、Gonic 等兼容音乐服务器。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-subsonic",
+      "labels": [
+        "subsonic",
+        "nas",
+        "music"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-subsonic-0.3.0-4157f72f883cecd9.zip",
+        "size": 204808,
+        "sha256": "4157f72f883cecd9db1736b3761c1cb4af2378f273ee00b5fa04521fe31f3093",
+        "md5": "9ffe640f4ad262ebe90e438f0f887e12"
+      },
+      "release": {
+        "tag": "v0.3.0",
+        "created_at": "2026-12-24T06:43:46Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "subsonic"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": true,
+        "state": false,
+        "credentials": true
+      }
+    },
+    {
+      "id": "webdav",
+      "kind": "adapter",
+      "name": "WebDAV",
+      "version": "0.1.0",
+      "total_download_count": 41,
+      "description": "连接 NAS、Nextcloud、rclone、OpenList / AList 等 WebDAV 服务器，将音乐文件夹作为媒体库。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-webdav",
+      "labels": [
+        "webdav",
+        "nas",
+        "music"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-webdav-0.1.0-1b2e02c6023469d8.zip",
+        "size": 424892,
+        "sha256": "1b2e02c6023469d83dec753cb24d7fa8b3b650478b5870bcd83b04234554561e",
+        "md5": "b1350288d1c76d6c1c989c9de657a230"
+      },
+      "release": {
+        "tag": "v0.1.0",
+        "created_at": "2026-12-29T06:57:55Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "webdav"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": false,
+        "state": false,
+        "credentials": true
+      }
+    },
+    {
+      "id": "youtubemusic",
+      "kind": "adapter",
+      "name": "YouTube Music",
+      "version": "1.0.0",
+      "total_download_count": 16,
+      "description": "匿名读取 YouTube Music 的歌曲、视频、专辑、艺人、歌单与歌词，并通过官方 InnerTube 客户端解析明文音频直链（不含无损音质）。",
+      "authors": [
+        {
+          "name": "Miaoyww",
+          "link": "https://github.com/Miaoyww"
+        }
+      ],
+      "license": "MIT",
+      "repository": "https://github.com/Miaoyww/nons-adapter-youtubemusic",
+      "labels": [
+        "youtubemusic",
+        "music",
+        "lyrics"
+      ],
+      "preview": null,
+      "deprecated": false,
+      "blocked": false,
+      "unavailable": false,
+      "artifact": {
+        "url": "https://nons-dist.miaoyww.top/adapter-youtubemusic-1.0.0-4e147c57a7b6f847.zip",
+        "size": 18801,
+        "sha256": "4e147c57a7b6f847877ab1b62300e93cfc1edbf76492d68830a96df0b9420c17",
+        "md5": "8f0a2c3e079b8539754b27b5c8a414f7"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "created_at": "2026-12-31T08:20:23Z"
+      },
+      "distribution": "component",
+      "installable": true,
+      "contractVersion": 3,
+      "platforms": [
+        "youtubemusic"
+      ],
+      "searchPlatforms": [],
+      "permissions": {
+        "system": false,
+        "state": false,
+        "credentials": false
+      }
+    }
+  ]
+}

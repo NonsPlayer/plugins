@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "youtubemusic",
+  "name": "YouTube Music",
+  "version": "1.0.0",
+  "description": "匿名读取 YouTube Music 的歌曲、视频、专辑、艺人、歌单与歌词，并通过官方 InnerTube 客户端解析明文音频直链（不含无损音质）。",
+  "contractVersion": 3,
+  "platforms": [
+    "youtubemusic"
+  ],
+  "searchPlatforms": [],
+  "permissions": {
+    "system": false,
+    "state": false,
+    "credentials": false
+  },
+  "total_download_count": 16
+}

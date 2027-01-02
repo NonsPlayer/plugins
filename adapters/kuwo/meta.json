@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "kuwo",
+  "name": "酷我音乐",
+  "version": "1.0.0",
+  "description": "酷我音乐匿名公开接口适配器：支持歌曲、专辑、艺人、歌单搜索与浏览，歌单分类、热门歌单与飙升榜推荐，歌词，以及按标准/较高/极高/无损/Hi-Res 请求并校验的完整明文播放资源。不包含账号登录、个人曲库与收藏写入。",
+  "contractVersion": 3,
+  "platforms": [
+    "kuwo"
+  ],
+  "searchPlatforms": [],
+  "permissions": {
+    "system": false,
+    "state": false,
+    "credentials": false
+  },
+  "total_download_count": 21
+}

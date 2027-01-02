@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "lastfm",
+  "name": "Last.fm",
+  "version": "1.0.1",
+  "description": "将当前播放和符合条件的收听进度同步到 Last.fm。",
+  "permissions": [
+    "ui",
+    "config",
+    "player:read",
+    "secrets",
+    "storage"
+  ],
+  "fileRoots": null,
+  "ipcChannels": null,
+  "processPrograms": null,
+  "engines": {
+    "app": "^2.0.0",
+    "pluginApi": "^3.2.0",
+    "uiApi": "^3.2.0"
+  },
+  "backend": "backend.wasm",
+  "frontend": "ui.mjs",
+  "total_download_count": 62
+}

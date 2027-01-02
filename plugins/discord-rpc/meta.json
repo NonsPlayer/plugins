@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "discord-rpc",
+  "name": "Discord RPC",
+  "version": "1.0.1",
+  "description": "在 Discord 个人资料上显示 NonsPlayer 当前正在播放的歌曲、歌手、封面和进度。",
+  "permissions": [
+    "ui",
+    "config",
+    "player:read",
+    "ipc:connect"
+  ],
+  "fileRoots": null,
+  "ipcChannels": [
+    "discord-ipc-*",
+    "app/com.discordapp.Discord/discord-ipc-*",
+    "snap.discord/discord-ipc-*",
+    ".flatpak/dev.vencord.Vesktop/xdg-run/discord-ipc-*"
+  ],
+  "processPrograms": null,
+  "engines": {
+    "app": "^2.0.0",
+    "pluginApi": "^3.2.0",
+    "uiApi": "^3.2.0"
+  },
+  "backend": null,
+  "frontend": "ui.mjs",
+  "total_download_count": 65
+}
